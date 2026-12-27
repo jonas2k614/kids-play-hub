@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4DC9F6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="學習樂園" />
+  <meta name="description" content="專為 4 至 6 歲學前幼兒設計的雙語離線學習遊戲大廳：注音符號小樂園 ＋ TinyTalk 兒童英語" />
+  <title>小小學習樂園 — Kids Play Hub</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Lobby View -->
+  <div id="lobby-view" class="lobby-shell">
+    <header class="lobby-header">
+      <div class="hub-badge-pill">🌈 離線親子雙語樂園</div>
+      <div id="hub-offline-pill" class="offline-pill hidden" aria-live="polite">離線模式</div>
+    </header>
+
+    <main class="lobby-main">
+      <section class="lobby-hero" aria-label="小小學習樂園">
+        <div class="hero-icon-wrap" aria-hidden="true">
+          <img src="./assets/icons/icon-192.png" alt="" class="hero-icon" width="92" height="92" />
+        </div>
+        <h1 class="hero-title">小小學習樂園</h1>
+        <p class="hero-subtitle">點選一個遊戲，開始今天的快樂探險！</p>
+      </section>
+
+      <section class="games-grid" aria-label="選擇遊戲">
+        <!-- Game 1: Zhuyin Play -->
+        <button class="game-card card-zhuyin" data-game="zhuyin-play" type="button">
+          <div class="game-card-top">
+            <div class="game-icon-box">
+              <img
+                src="./games/zhuyin-play/assets/icons/icon-192.png"
+                alt="注音符號小樂園"
+                class="game-icon-img"
+                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'game-icon-fallback',textContent:'ㄅ'}))"
+              />
+            </div>
+            <div class="game-info">
+              <div class="game-title-row">
+                <strong class="game-title">注音符號小樂園</strong>
+                <span class="game-lang-tag tag-zh">國語 ㄅㄆㄇ</span>
+              </div>
+              <p class="game-desc">37 個標準注音字卡、聽音找泡泡、聲調溜滑梯</p>
+              <div class="game-meta-row">
+                <span class="age-chip">4–6 歲</span>
+                <span id="zhuyin-stars-chip" class="stars-chip hidden">⭐ 0</span>
+              </div>
+            </div>
+          </div>
+          <div class="play-cta cta-zhuyin">開始玩注音 ▶</div>
+        </button>
+
+        <!-- Game 2: TinyTalk English -->
+        <button class="game-card card-tinytalk" data-game="tinytalk-pwa" type="button">
+          <div class="game-card-top">
+            <div class="game-icon-box">
+              <img
+                src="./games/tinytalk-pwa/assets/icons/icon-192.png"
+                alt="TinyTalk 兒童英語"
+                class="game-icon-img"
+                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'game-icon-fallback',textContent:'☀️'}))"
+              />
+            </div>
+            <div class="game-info">
+              <div class="game-title-row">
+                <strong class="game-title">TinyTalk 兒童英語</strong>
+                <span class="game-lang-tag tag-en">English ABC</span>
+              </div>
+              <p class="game-desc">可愛插圖單字、聽音互動遊戲，輕鬆啟蒙學前英語</p>
+              <div class="game-meta-row">
+                <span class="age-chip">4.5–6 歲</span>
+                <span id="tinytalk-status-chip" class="stars-chip">✨ 互動啟蒙</span>
+              </div>
+            </div>
+          </div>
+          <div class="play-cta cta-tinytalk">開始玩英語 ▶</div>
+        </button>
+      </section>
+    </main>
+
+    <footer class="lobby-footer">
+      <span>無廣告・免登入・支援離線遊玩</span>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Embedded Game Stage -->
+  <div id="game-stage" class="game-stage hidden" aria-hidden="true">
+    <iframe
+      id="game-frame"
+      class="game-frame"
+      title="遊戲視窗"
+      allow="autoplay"
+      src="about:blank"
+    ></iframe>
+
+    <!-- Low-profile anti-accidental-touch Return to Lobby tab -->
+    <button
+      id="btn-return-lobby"
+      class="return-lobby-tab"
+      type="button"
+      aria-label="返回遊戲大廳（連按兩次）"
+    >
+      <span class="return-icon" aria-hidden="true">🎪</span>
+      <span class="return-label">大廳</span>
+    </button>
+  </div>
+
+  <!-- Toast for double-tap back confirmation -->
+  <div id="hub-toast" class="hub-toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
