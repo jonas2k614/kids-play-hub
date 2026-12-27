@@ -224,8 +224,10 @@ export class ZhuyinAudioEngine {
       if (symPlayed) {
         await new Promise((r) => setTimeout(r, 140));
         if (token !== this.playToken) return false;
-        const wordPlayed = await this.playAudioFile(wordPath, token);
-        if (wordPlayed || token !== this.playToken) return wordPlayed;
+        if (wordObj.audio !== false) {
+          const wordPlayed = await this.playAudioFile(wordPath, token);
+          if (wordPlayed || token !== this.playToken) return wordPlayed;
+        }
         return await this.speakTts(wordObj.word, token);
       }
 

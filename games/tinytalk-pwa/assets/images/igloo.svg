@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Igloo">
+<ellipse cx="100" cy="158" rx="82" ry="18" fill="#D0EBFF" stroke="#3B2F2F" stroke-width="5"/>
+  <path d="M30 152 C30 82 58 46 100 46 C142 46 170 82 170 152 Z" fill="#E7F5FF" stroke="#3B2F2F" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M44 98 L156 98 M34 124 L166 124 M72 52 L66 98 M128 52 L134 98 M100 46 L100 98 M54 98 L50 124 M146 98 L150 124" stroke="#74C0FC" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M74 152 L74 118 C74 100 126 100 126 118 L126 152 Z" fill="#4DABF7" stroke="#3B2F2F" stroke-width="6"/>
+  <path d="M84 152 L84 124 C84 112 116 112 116 124 L116 152 Z" fill="#1C7ED6"/>
+</svg>

@@ -174,7 +174,7 @@ class StorageManager {
   /**
    * Unlocks 1 sticker after completing a 5-question round.
    * Prefers an uncollected word from the round just played, else any uncollected word.
-   * Once all 24 stickers are collected, awards a golden crown instead.
+   * Once all stickers are collected, awards a golden crown instead.
    */
   awardRoundSticker(roundItemIds, allItemIds) {
     const unlocked = new Set(this.state.stats.unlockedStickers);

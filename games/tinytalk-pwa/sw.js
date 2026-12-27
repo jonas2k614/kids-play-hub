@@ -5,7 +5,7 @@
  * - App shell, JS/CSS, vocab JSON, manifest: Network-First with 2000ms AbortController timeout
  */
 
-const CACHE_NAME = 'tinytalk-v2';
+const CACHE_NAME = 'tinytalk-v3';
 const NETWORK_TIMEOUT_MS = 2000;
 
 const PRECACHE_ASSETS = [
@@ -28,6 +28,8 @@ const PRECACHE_ASSETS = [
   './assets/images/peach.svg',
   './assets/images/strawberry.svg',
   './assets/images/watermelon.svg',
+  './assets/images/kiwi.svg',
+  './assets/images/lemon.svg',
   // Animals
   './assets/images/bear.svg',
   './assets/images/cat.svg',
@@ -35,6 +37,10 @@ const PRECACHE_ASSETS = [
   './assets/images/elephant.svg',
   './assets/images/fish.svg',
   './assets/images/rabbit.svg',
+  './assets/images/duck.svg',
+  './assets/images/lion.svg',
+  './assets/images/zebra.svg',
+  './assets/images/jellyfish.svg',
   // Colors
   './assets/images/red.svg',
   './assets/images/blue.svg',
@@ -42,6 +48,8 @@ const PRECACHE_ASSETS = [
   './assets/images/green.svg',
   './assets/images/orange.svg',
   './assets/images/purple.svg',
+  './assets/images/pink.svg',
+  './assets/images/white.svg',
   // Daily
   './assets/images/car.svg',
   './assets/images/book.svg',
@@ -49,6 +57,8 @@ const PRECACHE_ASSETS = [
   './assets/images/hat.svg',
   './assets/images/milk.svg',
   './assets/images/tree.svg',
+  './assets/images/clock.svg',
+  './assets/images/umbrella.svg',
   // Vehicles
   './assets/images/boat.svg',
   './assets/images/firetruck.svg',
@@ -56,6 +66,8 @@ const PRECACHE_ASSETS = [
   './assets/images/plane.svg',
   './assets/images/rocket.svg',
   './assets/images/train.svg',
+  './assets/images/bus.svg',
+  './assets/images/van.svg',
   // Food
   './assets/images/cake.svg',
   './assets/images/egg.svg',
@@ -63,6 +75,8 @@ const PRECACHE_ASSETS = [
   './assets/images/noodle.svg',
   './assets/images/pizza.svg',
   './assets/images/rice.svg',
+  './assets/images/bread.svg',
+  './assets/images/juice.svg',
   // Nature
   './assets/images/cloud.svg',
   './assets/images/flower.svg',
@@ -70,6 +84,8 @@ const PRECACHE_ASSETS = [
   './assets/images/moon.svg',
   './assets/images/rain.svg',
   './assets/images/star.svg',
+  './assets/images/rainbow.svg',
+  './assets/images/igloo.svg',
   // Body
   './assets/images/ear.svg',
   './assets/images/foot.svg',
@@ -77,6 +93,8 @@ const PRECACHE_ASSETS = [
   './assets/images/mouth.svg',
   './assets/images/nose.svg',
   './assets/images/teeth.svg',
+  './assets/images/eye.svg',
+  './assets/images/arm.svg',
   // Toys
   './assets/images/ball.svg',
   './assets/images/drum.svg',
@@ -84,13 +102,59 @@ const PRECACHE_ASSETS = [
   './assets/images/puzzle.svg',
   './assets/images/robot.svg',
   './assets/images/yoyo.svg',
+  './assets/images/teddy.svg',
+  './assets/images/blocks.svg',
+  './assets/images/violin.svg',
+  './assets/images/xylophone.svg',
   // Numbers
   './assets/images/one.svg',
   './assets/images/two.svg',
   './assets/images/three.svg',
   './assets/images/four.svg',
   './assets/images/five.svg',
-  './assets/images/six.svg'
+  './assets/images/six.svg',
+  './assets/images/seven.svg',
+  './assets/images/eight.svg',
+  './assets/images/nine.svg',
+  './assets/images/ten.svg',
+  // Clothes
+  './assets/images/shirt.svg',
+  './assets/images/pants.svg',
+  './assets/images/dress.svg',
+  './assets/images/shoes.svg',
+  './assets/images/socks.svg',
+  './assets/images/jacket.svg',
+  './assets/images/vest.svg',
+  './assets/images/zipper.svg',
+  // Family
+  './assets/images/mom.svg',
+  './assets/images/dad.svg',
+  './assets/images/baby.svg',
+  './assets/images/sister.svg',
+  './assets/images/brother.svg',
+  './assets/images/grandma.svg',
+  './assets/images/grandpa.svg',
+  './assets/images/uncle.svg',
+  // Home
+  './assets/images/bed.svg',
+  './assets/images/chair.svg',
+  './assets/images/table.svg',
+  './assets/images/cup.svg',
+  './assets/images/door.svg',
+  './assets/images/key.svg',
+  './assets/images/lamp.svg',
+  './assets/images/soap.svg',
+  './assets/images/window.svg',
+  './assets/images/quilt.svg',
+  // Shapes
+  './assets/images/circle.svg',
+  './assets/images/square.svg',
+  './assets/images/triangle.svg',
+  './assets/images/heart.svg',
+  './assets/images/diamond.svg',
+  './assets/images/oval.svg',
+  './assets/images/rectangle.svg',
+  './assets/images/arrow.svg'
 ];
 
 self.addEventListener('install', (event) => {

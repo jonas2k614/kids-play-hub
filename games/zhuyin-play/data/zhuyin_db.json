@@ -26,6 +26,18 @@
           "zhuyin": "ㄅㄠ ㄗ˙",
           "emoji": "🥟",
           "image": null
+        },
+        {
+          "word": "餅乾",
+          "zhuyin": "ㄅㄧㄥˇ ㄍㄢ",
+          "emoji": "🍪",
+          "image": null
+        },
+        {
+          "word": "杯子",
+          "zhuyin": "ㄅㄟ ㄗ˙",
+          "emoji": "🥤",
+          "image": null
         }
       ]
     },
@@ -52,6 +64,18 @@
           "word": "葡萄",
           "zhuyin": "ㄆㄨˊ ㄊㄠˊ",
           "emoji": "🍇",
+          "image": null
+        },
+        {
+          "word": "螃蟹",
+          "zhuyin": "ㄆㄤˊ ㄒㄧㄝˋ",
+          "emoji": "🦀",
+          "image": null
+        },
+        {
+          "word": "泡泡",
+          "zhuyin": "ㄆㄠˋ ㄆㄠˋ",
+          "emoji": "🫧",
           "image": null
         }
       ]
@@ -80,6 +104,18 @@
           "zhuyin": "ㄇㄠ ㄇㄧ",
           "emoji": "🐱",
           "image": null
+        },
+        {
+          "word": "蜜蜂",
+          "zhuyin": "ㄇㄧˋ ㄈㄥ",
+          "emoji": "🐝",
+          "image": null
+        },
+        {
+          "word": "帽子",
+          "zhuyin": "ㄇㄠˋ ㄗ˙",
+          "emoji": "🎩",
+          "image": null
         }
       ]
     },
@@ -106,6 +142,18 @@
           "word": "番茄",
           "zhuyin": "ㄈㄢ ㄑㄧㄝˊ",
           "emoji": "🍅",
+          "image": null
+        },
+        {
+          "word": "房子",
+          "zhuyin": "ㄈㄤˊ ㄗ˙",
+          "emoji": "🏠",
+          "image": null
+        },
+        {
+          "word": "風車",
+          "zhuyin": "ㄈㄥ ㄔㄜ",
+          "emoji": "🌬️",
           "image": null
         }
       ]
@@ -134,6 +182,18 @@
           "zhuyin": "ㄉㄢˋ ㄍㄠ",
           "emoji": "🎂",
           "image": null
+        },
+        {
+          "word": "豆漿",
+          "zhuyin": "ㄉㄡˋ ㄐㄧㄤ",
+          "emoji": "🥛",
+          "image": null
+        },
+        {
+          "word": "地瓜",
+          "zhuyin": "ㄉㄧˋ ㄍㄨㄚ",
+          "emoji": "🍠",
+          "image": null
         }
       ]
     },
@@ -160,6 +220,18 @@
           "word": "太陽",
           "zhuyin": "ㄊㄞˋ ㄧㄤˊ",
           "emoji": "☀️",
+          "image": null
+        },
+        {
+          "word": "糖果",
+          "zhuyin": "ㄊㄤˊ ㄍㄨㄛˇ",
+          "emoji": "🍬",
+          "image": null
+        },
+        {
+          "word": "湯匙",
+          "zhuyin": "ㄊㄤ ㄔˊ",
+          "emoji": "🥄",
           "image": null
         }
       ]
@@ -188,6 +260,18 @@
           "zhuyin": "ㄋㄧㄥˊ ㄇㄥˊ",
           "emoji": "🍋",
           "image": null
+        },
+        {
+          "word": "南瓜",
+          "zhuyin": "ㄋㄢˊ ㄍㄨㄚ",
+          "emoji": "🎃",
+          "image": null
+        },
+        {
+          "word": "鳥兒",
+          "zhuyin": "ㄋㄧㄠˇ ㄦˊ",
+          "emoji": "🐦",
+          "image": null
         }
       ]
     },
@@ -214,6 +298,18 @@
           "word": "梨子",
           "zhuyin": "ㄌㄧˊ ㄗ˙",
           "emoji": "🍐",
+          "image": null
+        },
+        {
+          "word": "蠟筆",
+          "zhuyin": "ㄌㄚˋ ㄅㄧˇ",
+          "emoji": "🖍️",
+          "image": null
+        },
+        {
+          "word": "輪船",
+          "zhuyin": "ㄌㄨㄣˊ ㄔㄨㄢˊ",
+          "emoji": "🚢",
           "image": null
         }
       ]
@@ -242,6 +338,18 @@
           "zhuyin": "ㄍㄜ ㄍㄜ˙",
           "emoji": "👦",
           "image": null
+        },
+        {
+          "word": "公車",
+          "zhuyin": "ㄍㄨㄥ ㄔㄜ",
+          "emoji": "🚌",
+          "image": null
+        },
+        {
+          "word": "菇菇",
+          "zhuyin": "ㄍㄨ ㄍㄨ",
+          "emoji": "🍄",
+          "image": null
         }
       ]
     },
@@ -268,6 +376,18 @@
           "word": "卡片",
           "zhuyin": "ㄎㄚˇ ㄆㄧㄢˋ",
           "emoji": "💌",
+          "image": null
+        },
+        {
+          "word": "褲子",
+          "zhuyin": "ㄎㄨˋ ㄗ˙",
+          "emoji": "👖",
+          "image": null
+        },
+        {
+          "word": "口罩",
+          "zhuyin": "ㄎㄡˇ ㄓㄠˋ",
+          "emoji": "😷",
           "image": null
         }
       ]
@@ -296,6 +416,18 @@
           "zhuyin": "ㄏㄨㄚ ㄉㄨㄛˇ",
           "emoji": "🌸",
           "image": null
+        },
+        {
+          "word": "蝴蝶",
+          "zhuyin": "ㄏㄨˊ ㄉㄧㄝˊ",
+          "emoji": "🦋",
+          "image": null
+        },
+        {
+          "word": "火車",
+          "zhuyin": "ㄏㄨㄛˇ ㄔㄜ",
+          "emoji": "🚂",
+          "image": null
         }
       ]
     },
@@ -322,6 +454,18 @@
           "word": "橘子",
           "zhuyin": "ㄐㄩˊ ㄗ˙",
           "emoji": "🍊",
+          "image": null
+        },
+        {
+          "word": "剪刀",
+          "zhuyin": "ㄐㄧㄢˇ ㄉㄠ",
+          "emoji": "✂️",
+          "image": null
+        },
+        {
+          "word": "積木",
+          "zhuyin": "ㄐㄧ ㄇㄨˋ",
+          "emoji": "🧱",
           "image": null
         }
       ]
@@ -350,6 +494,18 @@
           "zhuyin": "ㄑㄧˋ ㄜˊ",
           "emoji": "🐧",
           "image": null
+        },
+        {
+          "word": "鉛筆",
+          "zhuyin": "ㄑㄧㄢ ㄅㄧˇ",
+          "emoji": "✏️",
+          "image": null
+        },
+        {
+          "word": "青蛙",
+          "zhuyin": "ㄑㄧㄥ ㄨㄚ",
+          "emoji": "🐸",
+          "image": null
         }
       ]
     },
@@ -376,6 +532,18 @@
           "word": "星星",
           "zhuyin": "ㄒㄧㄥ ㄒㄧㄥ˙",
           "emoji": "⭐",
+          "image": null
+        },
+        {
+          "word": "香蕉",
+          "zhuyin": "ㄒㄧㄤ ㄐㄧㄠ",
+          "emoji": "🍌",
+          "image": null
+        },
+        {
+          "word": "鞋子",
+          "zhuyin": "ㄒㄧㄝˊ ㄗ˙",
+          "emoji": "👟",
           "image": null
         }
       ]
@@ -404,6 +572,18 @@
           "zhuyin": "ㄓ ㄓㄨ",
           "emoji": "🕷️",
           "image": null
+        },
+        {
+          "word": "枕頭",
+          "zhuyin": "ㄓㄣˇ ㄊㄡˊ",
+          "emoji": "🛏️",
+          "image": null
+        },
+        {
+          "word": "竹子",
+          "zhuyin": "ㄓㄨˊ ㄗ˙",
+          "emoji": "🎍",
+          "image": null
         }
       ]
     },
@@ -430,6 +610,18 @@
           "word": "吃飯",
           "zhuyin": "ㄔ ㄈㄢˋ",
           "emoji": "🍚",
+          "image": null
+        },
+        {
+          "word": "超人",
+          "zhuyin": "ㄔㄠ ㄖㄣˊ",
+          "emoji": "🦸",
+          "image": null
+        },
+        {
+          "word": "叉子",
+          "zhuyin": "ㄔㄚ ㄗ˙",
+          "emoji": "🍴",
           "image": null
         }
       ]
@@ -458,6 +650,18 @@
           "zhuyin": "ㄕㄨˋ ㄧㄝˋ",
           "emoji": "🍃",
           "image": null
+        },
+        {
+          "word": "書包",
+          "zhuyin": "ㄕㄨ ㄅㄠ",
+          "emoji": "🎒",
+          "image": null
+        },
+        {
+          "word": "手錶",
+          "zhuyin": "ㄕㄡˇ ㄅㄧㄠˇ",
+          "emoji": "⌚",
+          "image": null
         }
       ]
     },
@@ -484,6 +688,18 @@
           "word": "肉排",
           "zhuyin": "ㄖㄡˋ ㄆㄞˊ",
           "emoji": "🍖",
+          "image": null
+        },
+        {
+          "word": "熱狗",
+          "zhuyin": "ㄖㄜˋ ㄍㄡˇ",
+          "emoji": "🌭",
+          "image": null
+        },
+        {
+          "word": "乳牛",
+          "zhuyin": "ㄖㄨˇ ㄋㄧㄡˊ",
+          "emoji": "🐄",
           "image": null
         }
       ]
@@ -512,6 +728,18 @@
           "zhuyin": "ㄗㄠˇ ㄕㄤˋ",
           "emoji": "🌅",
           "image": null
+        },
+        {
+          "word": "粽子",
+          "zhuyin": "ㄗㄨㄥˋ ㄗ˙",
+          "emoji": "🍙",
+          "image": null
+        },
+        {
+          "word": "足球",
+          "zhuyin": "ㄗㄨˊ ㄑㄧㄡˊ",
+          "emoji": "⚽",
+          "image": null
         }
       ]
     },
@@ -538,6 +766,18 @@
           "word": "彩虹",
           "zhuyin": "ㄘㄞˇ ㄏㄨㄥˊ",
           "emoji": "🌈",
+          "image": null
+        },
+        {
+          "word": "刺蝟",
+          "zhuyin": "ㄘˋ ㄨㄟˋ",
+          "emoji": "🦔",
+          "image": null
+        },
+        {
+          "word": "餐盤",
+          "zhuyin": "ㄘㄢ ㄆㄢˊ",
+          "emoji": "🍽️",
           "image": null
         }
       ]
@@ -566,6 +806,18 @@
           "zhuyin": "ㄙㄨㄥ ㄅㄧㄥˇ",
           "emoji": "🧇",
           "image": null
+        },
+        {
+          "word": "三明治",
+          "zhuyin": "ㄙㄢ ㄇㄧㄥˊ ㄓˋ",
+          "emoji": "🥪",
+          "image": null
+        },
+        {
+          "word": "絲瓜",
+          "zhuyin": "ㄙ ㄍㄨㄚ",
+          "emoji": "🥒",
+          "image": null
         }
       ]
     },
@@ -592,6 +844,18 @@
           "word": "椅子",
           "zhuyin": "ㄧˇ ㄗ˙",
           "emoji": "🪑",
+          "image": null
+        },
+        {
+          "word": "醫生",
+          "zhuyin": "ㄧ ㄕㄥ",
+          "emoji": "👩‍⚕️",
+          "image": null
+        },
+        {
+          "word": "櫻桃",
+          "zhuyin": "ㄧㄥ ㄊㄠˊ",
+          "emoji": "🍒",
           "image": null
         }
       ]
@@ -620,6 +884,18 @@
           "zhuyin": "ㄨ ㄗ˙",
           "emoji": "🏠",
           "image": null
+        },
+        {
+          "word": "襪子",
+          "zhuyin": "ㄨㄚˋ ㄗ˙",
+          "emoji": "🧦",
+          "image": null
+        },
+        {
+          "word": "無尾熊",
+          "zhuyin": "ㄨˊ ㄨㄟˇ ㄒㄩㄥˊ",
+          "emoji": "🐨",
+          "image": null
         }
       ]
     },
@@ -646,6 +922,18 @@
           "word": "雨傘",
           "zhuyin": "ㄩˇ ㄙㄢˇ",
           "emoji": "☂️",
+          "image": null
+        },
+        {
+          "word": "玉米",
+          "zhuyin": "ㄩˋ ㄇㄧˇ",
+          "emoji": "🌽",
+          "image": null
+        },
+        {
+          "word": "月亮",
+          "zhuyin": "ㄩㄝˋ ㄌㄧㄤˋ",
+          "emoji": "🌙",
           "image": null
         }
       ]
@@ -674,6 +962,18 @@
           "zhuyin": "ㄚ ㄧˊ",
           "emoji": "👩",
           "image": null
+        },
+        {
+          "word": "娃娃",
+          "zhuyin": "ㄨㄚˊ ㄨㄚ˙",
+          "emoji": "🧸",
+          "image": null
+        },
+        {
+          "word": "馬車",
+          "zhuyin": "ㄇㄚˇ ㄔㄜ",
+          "emoji": "🐴",
+          "image": null
         }
       ]
     },
@@ -700,6 +1000,18 @@
           "word": "蘿蔔",
           "zhuyin": "ㄌㄨㄛˊ ㄅㄛ˙",
           "emoji": "🥕",
+          "image": null
+        },
+        {
+          "word": "菠菜",
+          "zhuyin": "ㄅㄛ ㄘㄞˋ",
+          "emoji": "🥬",
+          "image": null
+        },
+        {
+          "word": "蘑菇",
+          "zhuyin": "ㄇㄛˊ ㄍㄨ",
+          "emoji": "🍄",
           "image": null
         }
       ]
@@ -728,6 +1040,18 @@
           "zhuyin": "ㄜˋ ㄩˊ",
           "emoji": "🐊",
           "image": null
+        },
+        {
+          "word": "可樂",
+          "zhuyin": "ㄎㄜˇ ㄌㄜˋ",
+          "emoji": "🥤",
+          "image": null
+        },
+        {
+          "word": "唱歌",
+          "zhuyin": "ㄔㄤˋ ㄍㄜ",
+          "emoji": "🎤",
+          "image": null
         }
       ]
     },
@@ -754,6 +1078,18 @@
           "word": "椰子",
           "zhuyin": "ㄧㄝˊ ㄗ˙",
           "emoji": "🥥",
+          "image": null
+        },
+        {
+          "word": "樹葉",
+          "zhuyin": "ㄕㄨˋ ㄧㄝˋ",
+          "emoji": "🍃",
+          "image": null
+        },
+        {
+          "word": "蝴蝶",
+          "zhuyin": "ㄏㄨˊ ㄉㄧㄝˊ",
+          "emoji": "🦋",
           "image": null
         }
       ]
@@ -782,6 +1118,18 @@
           "zhuyin": "ㄅㄞˊ ㄘㄞˋ",
           "emoji": "🥬",
           "image": null
+        },
+        {
+          "word": "海豚",
+          "zhuyin": "ㄏㄞˇ ㄊㄨㄣˊ",
+          "emoji": "🐬",
+          "image": null
+        },
+        {
+          "word": "奶瓶",
+          "zhuyin": "ㄋㄞˇ ㄆㄧㄥˊ",
+          "emoji": "🍼",
+          "image": null
         }
       ]
     },
@@ -808,6 +1156,18 @@
           "word": "飛鳥",
           "zhuyin": "ㄈㄟ ㄋㄧㄠˇ",
           "emoji": "🐦",
+          "image": null
+        },
+        {
+          "word": "妹妹",
+          "zhuyin": "ㄇㄟˋ ㄇㄟ˙",
+          "emoji": "👧",
+          "image": null
+        },
+        {
+          "word": "梅子",
+          "zhuyin": "ㄇㄟˊ ㄗ˙",
+          "emoji": "🍑",
           "image": null
         }
       ]
@@ -836,6 +1196,18 @@
           "zhuyin": "ㄊㄠˊ ㄗ˙",
           "emoji": "🍑",
           "image": null
+        },
+        {
+          "word": "毛巾",
+          "zhuyin": "ㄇㄠˊ ㄐㄧㄣ",
+          "emoji": "🧻",
+          "image": null
+        },
+        {
+          "word": "書包",
+          "zhuyin": "ㄕㄨ ㄅㄠ",
+          "emoji": "🎒",
+          "image": null
         }
       ]
     },
@@ -862,6 +1234,18 @@
           "word": "豆子",
           "zhuyin": "ㄉㄡˋ ㄗ˙",
           "emoji": "🫛",
+          "image": null
+        },
+        {
+          "word": "小狗",
+          "zhuyin": "ㄒㄧㄠˇ ㄍㄡˇ",
+          "emoji": "🐶",
+          "image": null
+        },
+        {
+          "word": "蓮藕",
+          "zhuyin": "ㄌㄧㄢˊ ㄡˇ",
+          "emoji": "🪷",
           "image": null
         }
       ]
@@ -890,6 +1274,18 @@
           "zhuyin": "ㄈㄢˋ ㄊㄨㄢˊ",
           "emoji": "🍙",
           "image": null
+        },
+        {
+          "word": "藍莓",
+          "zhuyin": "ㄌㄢˊ ㄇㄟˊ",
+          "emoji": "🫐",
+          "image": null
+        },
+        {
+          "word": "山羊",
+          "zhuyin": "ㄕㄢ ㄧㄤˊ",
+          "emoji": "🐐",
+          "image": null
         }
       ]
     },
@@ -916,6 +1312,18 @@
           "word": "盆栽",
           "zhuyin": "ㄆㄣˊ ㄗㄞ",
           "emoji": "🪴",
+          "image": null
+        },
+        {
+          "word": "森林",
+          "zhuyin": "ㄙㄣ ㄌㄧㄣˊ",
+          "emoji": "🌲",
+          "image": null
+        },
+        {
+          "word": "粉紅",
+          "zhuyin": "ㄈㄣˇ ㄏㄨㄥˊ",
+          "emoji": "🌸",
           "image": null
         }
       ]
@@ -944,6 +1352,18 @@
           "zhuyin": "ㄊㄤˊ ㄍㄨㄛˇ",
           "emoji": "🍬",
           "image": null
+        },
+        {
+          "word": "螃蟹",
+          "zhuyin": "ㄆㄤˊ ㄒㄧㄝˋ",
+          "emoji": "🦀",
+          "image": null
+        },
+        {
+          "word": "長頸鹿",
+          "zhuyin": "ㄔㄤˊ ㄐㄧㄥˇ ㄌㄨˋ",
+          "emoji": "🦒",
+          "image": null
         }
       ]
     },
@@ -971,6 +1391,18 @@
           "zhuyin": "ㄇㄧˋ ㄈㄥ",
           "emoji": "🐝",
           "image": null
+        },
+        {
+          "word": "燈籠",
+          "zhuyin": "ㄉㄥ ㄌㄨㄥˊ",
+          "emoji": "🏮",
+          "image": null
+        },
+        {
+          "word": "冷氣",
+          "zhuyin": "ㄌㄥˇ ㄑㄧˋ",
+          "emoji": "❄️",
+          "image": null
         }
       ]
     },
@@ -997,6 +1429,18 @@
           "word": "兒童",
           "zhuyin": "ㄦˊ ㄊㄨㄥˊ",
           "emoji": "🧒",
+          "image": null
+        },
+        {
+          "word": "花兒",
+          "zhuyin": "ㄏㄨㄚ ㄦˊ",
+          "emoji": "🌺",
+          "image": null
+        },
+        {
+          "word": "魚兒",
+          "zhuyin": "ㄩˊ ㄦˊ",
+          "emoji": "🐟",
           "image": null
         }
       ]

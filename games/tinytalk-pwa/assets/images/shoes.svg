@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Shoes">
+<path d="M30 132 C30 112 42 78 66 78 L86 78 C96 78 104 94 126 102 C156 108 172 118 172 138 L172 150 L30 150 Z" fill="#FF6B6B" stroke="#3B2F2F" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="28" y="138" width="146" height="18" rx="8" fill="#FFFFFF" stroke="#3B2F2F" stroke-width="5.5"/>
+  <path d="M96 90 L110 82 M108 100 L122 92" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="66" cy="112" r="4.5" fill="#3B2F2F"/>
+  <circle cx="88" cy="112" r="4.5" fill="#3B2F2F"/>
+  <path d="M72 120 Q77 126 82 120" fill="none" stroke="#3B2F2F" stroke-width="4" stroke-linecap="round"/>
+</svg>

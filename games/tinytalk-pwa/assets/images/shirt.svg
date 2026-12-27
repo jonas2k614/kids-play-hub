@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Shirt">
+<path d="M68 42 L26 68 L44 102 L62 90 L62 162 L138 162 L138 90 L156 102 L174 68 L132 42 Q100 62 68 42 Z" fill="#4DABF7" stroke="#3B2F2F" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M68 42 Q100 66 132 42" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  
+  <circle cx="82" cy="108" r="4.8" fill="#3B2F2F"/>
+  <circle cx="80.4" cy="106.4" r="1.7" fill="#FFFFFF"/>
+  <circle cx="118" cy="108" r="4.8" fill="#3B2F2F"/>
+  <circle cx="116.4" cy="106.4" r="1.7" fill="#FFFFFF"/>
+  <ellipse cx="75" cy="117" rx="6.5" ry="4" fill="#FF9EB5" opacity="0.65"/>
+  <ellipse cx="125" cy="117" rx="6.5" ry="4" fill="#FF9EB5" opacity="0.65"/>
+  <path d="M 90 116 Q 100 126 110 116" fill="none" stroke="#3B2F2F" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

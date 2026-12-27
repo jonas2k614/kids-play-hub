@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Quilt">
+<rect x="32" y="32" width="136" height="136" rx="18" fill="#FFF4E6" stroke="#3B2F2F" stroke-width="6"/>
+  <rect x="44" y="44" width="56" height="56" rx="6" fill="#FF6B6B" stroke="#3B2F2F" stroke-width="4"/>
+  <rect x="100" y="44" width="56" height="56" rx="6" fill="#FFD43B" stroke="#3B2F2F" stroke-width="4"/>
+  <rect x="44" y="100" width="56" height="56" rx="6" fill="#4DABF7" stroke="#3B2F2F" stroke-width="4"/>
+  <rect x="100" y="100" width="56" height="56" rx="6" fill="#51CF66" stroke="#3B2F2F" stroke-width="4"/>
+  <circle cx="72" cy="72" r="10" fill="#FFF4E6"/>
+  <circle cx="128" cy="128" r="10" fill="#FFF4E6"/>
+  <polygon points="128,56 140,72 128,88 116,72" fill="#FFF4E6"/>
+  <polygon points="72,112 84,128 72,144 60,128" fill="#FFF4E6"/>
+</svg>

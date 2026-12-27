@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cup">
+<path d="M134 78 C164 78 164 134 134 134" fill="none" stroke="#3B2F2F" stroke-width="14" stroke-linecap="round"/>
+  <path d="M134 78 C164 78 164 134 134 134" fill="none" stroke="#4ECDC4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M50 58 L140 58 L132 152 C130 164 120 170 108 170 L82 170 C70 170 60 164 58 152 Z" fill="#4ECDC4" stroke="#3B2F2F" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="95" cy="58" rx="45" ry="12" fill="#A7F3D0" stroke="#3B2F2F" stroke-width="5"/>
+  
+  <circle cx="77" cy="114" r="5" fill="#3B2F2F"/>
+  <circle cx="75.4" cy="112.4" r="1.8" fill="#FFFFFF"/>
+  <circle cx="113" cy="114" r="5" fill="#3B2F2F"/>
+  <circle cx="111.4" cy="112.4" r="1.8" fill="#FFFFFF"/>
+  <ellipse cx="70" cy="123" rx="6.5" ry="4" fill="#FF9EB5" opacity="0.65"/>
+  <ellipse cx="120" cy="123" rx="6.5" ry="4" fill="#FF9EB5" opacity="0.65"/>
+  <path d="M 85 122 Q 95 132 105 122" fill="none" stroke="#3B2F2F" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

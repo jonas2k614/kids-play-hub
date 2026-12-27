@@ -159,7 +159,7 @@ function spawnConfetti() {
 
 function refreshHomeUI() {
   const userState = storage.getState();
-  const totalWords = state.db ? state.db.items.length : 24;
+  const totalWords = state.db ? state.db.items.length : 120;
 
   $('home-star-count').textContent = String(userState.stats.totalStars);
   const crowns = userState.stats.crowns || 0;
@@ -1038,7 +1038,7 @@ function registerServiceWorker() {
     window.location.reload();
   });
 
-  window.addEventListener('load', async () => {
+  const register = async () => {
     try {
       const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
 
@@ -1063,7 +1063,13 @@ function registerServiceWorker() {
     } catch {
       // Service Worker registration can fail on non-HTTPS or restricted contexts; app still works
     }
-  });
+  };
+
+  if (document.readyState === 'complete') {
+    register();
+  } else {
+    window.addEventListener('load', register);
+  }
 }
 
 /* ==================== BOOTSTRAP ==================== */

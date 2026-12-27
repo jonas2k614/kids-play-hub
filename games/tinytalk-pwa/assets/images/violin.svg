@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Violin">
+<line x1="140" y1="34" x2="170" y2="164" stroke="#8D5524" stroke-width="6" stroke-linecap="round"/>
+  <rect x="86" y="24" width="16" height="58" rx="6" fill="#5C3A21" stroke="#3B2F2F" stroke-width="5"/>
+  <circle cx="94" cy="24" r="9" fill="#8D5524" stroke="#3B2F2F" stroke-width="4.5"/>
+  <path d="M94 74 C64 74 52 94 64 112 C48 128 54 172 94 172 C134 172 140 128 124 112 C136 94 124 74 94 74 Z" fill="#D97706" stroke="#3B2F2F" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="90" y1="34" x2="90" y2="152" stroke="#FFF3BF" stroke-width="2.5"/>
+  <line x1="98" y1="34" x2="98" y2="152" stroke="#FFF3BF" stroke-width="2.5"/>
+  <rect x="82" y="130" width="24" height="8" rx="3" fill="#3B2F2F"/>
+  <path d="M74 112 Q78 124 74 134 M114 112 Q110 124 114 134" fill="none" stroke="#3B2F2F" stroke-width="4" stroke-linecap="round"/>
+</svg>

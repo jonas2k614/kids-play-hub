@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Mom">
+<path d="M44 182 C44 144 68 130 100 130 C132 130 156 144 156 182 Z" fill="#FF85A1" stroke="#3B2F2F" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="54" cy="96" r="11" fill="#FFE0BD" stroke="#3B2F2F" stroke-width="5"/>
+  <circle cx="146" cy="96" r="11" fill="#FFE0BD" stroke="#3B2F2F" stroke-width="5"/>
+  <path d="M44 96 C40 42 70 28 100 28 C130 28 160 42 156 96 L160 138 L40 138 Z" fill="#5C3A21" stroke="#3B2F2F" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="100" cy="92" r="46" fill="#FFE0BD" stroke="#3B2F2F" stroke-width="6"/>
+  <path d="M54 84 C60 48 140 48 146 84 C132 68 110 64 100 66 C90 64 68 68 54 84 Z" fill="#5C3A21" stroke="#3B2F2F" stroke-width="5"/>
+  
+  <circle cx="83" cy="96" r="4.8" fill="#3B2F2F"/>
+  <circle cx="81.4" cy="94.4" r="1.7" fill="#FFFFFF"/>
+  <circle cx="117" cy="96" r="4.8" fill="#3B2F2F"/>
+  <circle cx="115.4" cy="94.4" r="1.7" fill="#FFFFFF"/>
+  <ellipse cx="76" cy="105" rx="6.5" ry="4" fill="#FF9EB5" opacity="0.65"/>
+  <ellipse cx="124" cy="105" rx="6.5" ry="4" fill="#FF9EB5" opacity="0.65"/>
+  <path d="M 90 104 Q 100 114 110 104" fill="none" stroke="#3B2F2F" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

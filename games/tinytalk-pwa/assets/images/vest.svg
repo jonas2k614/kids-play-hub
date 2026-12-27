@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Vest">
+<path d="M62 40 L84 40 L100 72 L116 40 L138 40 L152 78 L142 92 L142 164 L58 164 L58 92 L48 78 Z" fill="#20C997" stroke="#3B2F2F" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="100" y1="72" x2="100" y2="164" stroke="#3B2F2F" stroke-width="5.5"/>
+  <circle cx="90" cy="96" r="4.5" fill="#FFD43B" stroke="#3B2F2F" stroke-width="3"/>
+  <circle cx="90" cy="122" r="4.5" fill="#FFD43B" stroke="#3B2F2F" stroke-width="3"/>
+  <circle cx="90" cy="146" r="4.5" fill="#FFD43B" stroke="#3B2F2F" stroke-width="3"/>
+</svg>

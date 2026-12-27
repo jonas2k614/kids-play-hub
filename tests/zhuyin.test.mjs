@@ -27,11 +27,27 @@ function createMemoryStorage() {
   };
 }
 
-test('zhuyin_db.json contains all 37 unique symbols, 5 tones, and 3 tone families', () => {
+test('zhuyin_db.json contains 37 symbols (4 unique words each = 148), 5 tones, and 3 tone families', () => {
   assert.equal(db.symbols.length, 37);
   assert.equal(db.tones.length, 5);
   assert.equal(db.tone_families.length, 3);
   assert.equal(new Set(db.symbols.map((s) => s.id)).size, 37);
+
+  let totalWords = 0;
+  for (const sym of db.symbols) {
+    assert.equal(sym.words.length, 4, `Expected 4 words for ${sym.id} (${sym.symbol})`);
+    const uniqueWords = new Set(sym.words.map((w) => w.word));
+    assert.equal(uniqueWords.size, 4, `Duplicate words found in ${sym.id}`);
+    for (const w of sym.words) {
+      assert.ok(w.word && w.zhuyin && w.emoji, `Incomplete word object in ${sym.id}`);
+      assert.ok(
+        w.zhuyin.includes(sym.symbol),
+        `Word "${w.word}" (${w.zhuyin}) must contain target symbol ${sym.symbol}`,
+      );
+      totalWords += 1;
+    }
+  }
+  assert.equal(totalWords, 148);
 });
 
 test('Listening Quiz Level 1 (3 cross-type options) and Level 3 (4 confusable options)', () => {
@@ -79,17 +95,22 @@ test('ProgressStore stars, backup JSON, ParticleSystem, and math challenge', () 
   assert.equal(m.answer, m.a + m.b);
 });
 
-test('all 127 Zhuyin hybrid audio MP3 files exist in monorepo', () => {
+test('all 201 Zhuyin hybrid audio MP3 files exist and are non-empty in monorepo', () => {
   const audioDir = path.join(zhuyinDir, 'assets/audio');
   const expected = ['encourage_retry.mp3'];
   for (const sym of db.symbols) {
-    expected.push(`${sym.id}.mp3`, `${sym.id}_w1.mp3`, `${sym.id}_w2.mp3`);
+    expected.push(`${sym.id}.mp3`);
+    sym.words.forEach((_, idx) => {
+      expected.push(`${sym.id}_w${idx + 1}.mp3`);
+    });
   }
   for (const fam of db.tone_families) {
     for (const item of fam.items) expected.push(`${fam.id}_${item.toneId}.mp3`);
   }
-  assert.equal(expected.length, 127);
+  assert.equal(expected.length, 201);
   for (const f of expected) {
-    assert.ok(fs.existsSync(path.join(audioDir, f)), `Missing ${f}`);
+    const full = path.join(audioDir, f);
+    assert.ok(fs.existsSync(full), `Missing ${f}`);
+    assert.ok(fs.statSync(full).size > 500, `Audio file too small / corrupted: ${f}`);
   }
 });

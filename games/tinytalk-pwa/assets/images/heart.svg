@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Heart">
+<path d="M100 164 C60 134 28 106 28 74 C28 48 48 34 70 34 C84 34 94 42 100 54 C106 42 116 34 130 34 C152 34 172 48 172 74 C172 106 140 134 100 164 Z" fill="#FA5252" stroke="#3B2F2F" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M48 64 Q56 48 74 48" fill="none" stroke="#FFA8A8" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+  
+  <circle cx="80" cy="92" r="5.2" fill="#3B2F2F"/>
+  <circle cx="78.4" cy="90.4" r="1.9" fill="#FFFFFF"/>
+  <circle cx="120" cy="92" r="5.2" fill="#3B2F2F"/>
+  <circle cx="118.4" cy="90.4" r="1.9" fill="#FFFFFF"/>
+  <ellipse cx="73" cy="101" rx="6.5" ry="4" fill="#FFD6E0" opacity="0.65"/>
+  <ellipse cx="127" cy="101" rx="6.5" ry="4" fill="#FFD6E0" opacity="0.65"/>
+  <path d="M 90 100 Q 100 110 110 100" fill="none" stroke="#3B2F2F" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
