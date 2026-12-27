@@ -19,8 +19,8 @@ const tinyTalkDir = path.resolve(__dirname, '../games/tinytalk-pwa');
 const db = JSON.parse(fs.readFileSync(path.join(tinyTalkDir, 'data/vocab_db.json'), 'utf8'));
 const swSource = fs.readFileSync(path.join(tinyTalkDir, 'sw.js'), 'utf8');
 
-test('vocab_db.json v2.0.0 defines 14 unique categories and 120 unique items with valid references', () => {
-  assert.equal(db.version, '2.0.0');
+test('vocab_db.json v2.1.0 defines 14 unique categories and 120 unique items with valid references', () => {
+  assert.equal(db.version, '2.1.0');
   assert.equal(db.categories.length, 14);
   assert.equal(db.items.length, 120);
 
@@ -55,15 +55,33 @@ test('vocab_db.json achieves 26/26 A-Z phonics coverage and complete numbers 1-1
   }
 });
 
-test('all 120 TinyTalk SVG illustrations exist and are precached in tinytalk-pwa/sw.js', () => {
+test('all 120 TinyTalk illustrations (94 storybook WebPs + 26 vector SVGs) exist and are precached in sw.js', () => {
+  const svgCategories = new Set(['colors', 'numbers', 'shapes']);
+  let webpCount = 0;
+  let svgCount = 0;
+
   for (const it of db.items) {
-    assert.ok(it.image.startsWith('./assets/images/') && it.image.endsWith('.svg'), `Unexpected image path: ${it.image}`);
+    const expectSvg = svgCategories.has(it.category);
     const fullPath = path.join(tinyTalkDir, it.image.replace(/^\.\//, ''));
-    assert.ok(fs.existsSync(fullPath), `Missing SVG asset: ${it.image}`);
-    const content = fs.readFileSync(fullPath, 'utf8');
-    assert.ok(content.includes('<svg') && content.includes('</svg>'), `Invalid SVG markup: ${it.image}`);
-    assert.ok(swSource.includes(`'${it.image}'`), `SVG not listed in sw.js PRECACHE_ASSETS: ${it.image}`);
+    assert.ok(fs.existsSync(fullPath), `Missing image asset: ${it.image}`);
+    assert.ok(swSource.includes(`'${it.image}'`), `Image not listed in sw.js PRECACHE_ASSETS: ${it.image}`);
+
+    if (expectSvg) {
+      assert.ok(it.image.startsWith('./assets/images/') && it.image.endsWith('.svg'), `Expected SVG for ${it.id}: ${it.image}`);
+      const content = fs.readFileSync(fullPath, 'utf8');
+      assert.ok(content.includes('<svg') && content.includes('</svg>'), `Invalid SVG markup: ${it.image}`);
+      svgCount += 1;
+    } else {
+      assert.ok(it.image.startsWith('./assets/images/') && it.image.endsWith('.webp'), `Expected WebP for ${it.id}: ${it.image}`);
+      const header = fs.readFileSync(fullPath).subarray(0, 12);
+      assert.equal(header.subarray(0, 4).toString('ascii'), 'RIFF', `Invalid RIFF header: ${it.image}`);
+      assert.equal(header.subarray(8, 12).toString('ascii'), 'WEBP', `Invalid WEBP signature: ${it.image}`);
+      webpCount += 1;
+    }
   }
+
+  assert.equal(webpCount, 94);
+  assert.equal(svgCount, 26);
 });
 
 test('TinyTalk quiz engine builds valid rounds and enforces unique initial letters in phonics mode', () => {

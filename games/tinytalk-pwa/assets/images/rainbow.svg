@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Rainbow">
-<path d="M26 144 A74 74 0 0 1 174 144" fill="none" stroke="#FF6B6B" stroke-width="18" stroke-linecap="round"/>
-  <path d="M40 144 A60 60 0 0 1 160 144" fill="none" stroke="#FFD43B" stroke-width="16" stroke-linecap="round"/>
-  <path d="M54 144 A46 46 0 0 1 146 144" fill="none" stroke="#51CF66" stroke-width="15" stroke-linecap="round"/>
-  <path d="M68 144 A32 32 0 0 1 132 144" fill="none" stroke="#4DABF7" stroke-width="14" stroke-linecap="round"/>
-  <path d="M18 152 C18 138 30 130 42 134 C48 124 64 126 68 138 C76 140 78 156 66 160 L28 160 C20 160 18 156 18 152 Z" fill="#FFFFFF" stroke="#3B2F2F" stroke-width="5"/>
-  <path d="M124 152 C124 138 136 130 148 134 C154 124 170 126 174 138 C182 140 184 156 172 160 L134 160 C126 160 124 156 124 152 Z" fill="#FFFFFF" stroke="#3B2F2F" stroke-width="5"/>
-</svg>

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'kids-play-hub-v2';
+const CACHE_VERSION = 'kids-play-hub-v3';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const NETWORK_TIMEOUT_MS = 2000;

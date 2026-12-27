@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "categories": [
     {
       "id": "fruits",
@@ -109,7 +109,7 @@
       "phonics": "A",
       "phonicsSound": "a",
       "sentence": "I see a red apple.",
-      "image": "./assets/images/apple.svg",
+      "image": "./assets/images/apple.webp",
       "fallbackEmoji": "🍎",
       "confusables": [
         "fruit_peach",
@@ -125,7 +125,7 @@
       "phonics": "B",
       "phonicsSound": "b",
       "sentence": "The yellow banana is sweet.",
-      "image": "./assets/images/banana.svg",
+      "image": "./assets/images/banana.webp",
       "fallbackEmoji": "🍌",
       "confusables": [
         "fruit_peach",
@@ -141,7 +141,7 @@
       "phonics": "G",
       "phonicsSound": "g",
       "sentence": "I like purple grapes.",
-      "image": "./assets/images/grape.svg",
+      "image": "./assets/images/grape.webp",
       "fallbackEmoji": "🍇",
       "confusables": [
         "fruit_apple",
@@ -157,7 +157,7 @@
       "phonics": "P",
       "phonicsSound": "p",
       "sentence": "This pink peach is soft.",
-      "image": "./assets/images/peach.svg",
+      "image": "./assets/images/peach.webp",
       "fallbackEmoji": "🍑",
       "confusables": [
         "fruit_apple",
@@ -173,7 +173,7 @@
       "phonics": "S",
       "phonicsSound": "s",
       "sentence": "A yummy red strawberry!",
-      "image": "./assets/images/strawberry.svg",
+      "image": "./assets/images/strawberry.webp",
       "fallbackEmoji": "🍓",
       "confusables": [
         "fruit_apple",
@@ -189,7 +189,7 @@
       "phonics": "W",
       "phonicsSound": "w",
       "sentence": "Look at the big watermelon!",
-      "image": "./assets/images/watermelon.svg",
+      "image": "./assets/images/watermelon.webp",
       "fallbackEmoji": "🍉",
       "confusables": [
         "fruit_strawberry",
@@ -205,7 +205,7 @@
       "phonics": "K",
       "phonicsSound": "k",
       "sentence": "The green kiwi is tangy and sweet.",
-      "image": "./assets/images/kiwi.svg",
+      "image": "./assets/images/kiwi.webp",
       "fallbackEmoji": "🥝",
       "confusables": [
         "fruit_lemon",
@@ -221,7 +221,7 @@
       "phonics": "L",
       "phonicsSound": "l",
       "sentence": "The bright yellow lemon is sour!",
-      "image": "./assets/images/lemon.svg",
+      "image": "./assets/images/lemon.webp",
       "fallbackEmoji": "🍋",
       "confusables": [
         "fruit_banana",
@@ -237,7 +237,7 @@
       "phonics": "B",
       "phonicsSound": "b",
       "sentence": "The big brown bear waves.",
-      "image": "./assets/images/bear.svg",
+      "image": "./assets/images/bear.webp",
       "fallbackEmoji": "🐻",
       "confusables": [
         "animal_dog",
@@ -253,7 +253,7 @@
       "phonics": "C",
       "phonicsSound": "c",
       "sentence": "The cute cat says meow.",
-      "image": "./assets/images/cat.svg",
+      "image": "./assets/images/cat.webp",
       "fallbackEmoji": "🐱",
       "confusables": [
         "animal_dog",
@@ -269,7 +269,7 @@
       "phonics": "D",
       "phonicsSound": "d",
       "sentence": "The happy dog says woof.",
-      "image": "./assets/images/dog.svg",
+      "image": "./assets/images/dog.webp",
       "fallbackEmoji": "🐶",
       "confusables": [
         "animal_cat",
@@ -285,7 +285,7 @@
       "phonics": "E",
       "phonicsSound": "e",
       "sentence": "The gray elephant is big.",
-      "image": "./assets/images/elephant.svg",
+      "image": "./assets/images/elephant.webp",
       "fallbackEmoji": "🐘",
       "confusables": [
         "animal_bear",
@@ -301,7 +301,7 @@
       "phonics": "F",
       "phonicsSound": "f",
       "sentence": "The little fish can swim.",
-      "image": "./assets/images/fish.svg",
+      "image": "./assets/images/fish.webp",
       "fallbackEmoji": "🐟",
       "confusables": [
         "animal_elephant",
@@ -317,7 +317,7 @@
       "phonics": "R",
       "phonicsSound": "r",
       "sentence": "The white rabbit can hop.",
-      "image": "./assets/images/rabbit.svg",
+      "image": "./assets/images/rabbit.webp",
       "fallbackEmoji": "🐰",
       "confusables": [
         "animal_cat",
@@ -333,7 +333,7 @@
       "phonics": "D",
       "phonicsSound": "d",
       "sentence": "The yellow duck says quack-quack!",
-      "image": "./assets/images/duck.svg",
+      "image": "./assets/images/duck.webp",
       "fallbackEmoji": "🦆",
       "confusables": [
         "animal_fish",
@@ -349,7 +349,7 @@
       "phonics": "L",
       "phonicsSound": "l",
       "sentence": "The brave lion says roar!",
-      "image": "./assets/images/lion.svg",
+      "image": "./assets/images/lion.webp",
       "fallbackEmoji": "🦁",
       "confusables": [
         "animal_bear",
@@ -365,7 +365,7 @@
       "phonics": "Z",
       "phonicsSound": "z",
       "sentence": "The zebra has black and white stripes.",
-      "image": "./assets/images/zebra.svg",
+      "image": "./assets/images/zebra.webp",
       "fallbackEmoji": "🦓",
       "confusables": [
         "animal_lion",
@@ -381,7 +381,7 @@
       "phonics": "J",
       "phonicsSound": "j",
       "sentence": "The pink jellyfish floats in the sea.",
-      "image": "./assets/images/jellyfish.svg",
+      "image": "./assets/images/jellyfish.webp",
       "fallbackEmoji": "🪼",
       "confusables": [
         "animal_fish",
@@ -525,7 +525,7 @@
       "phonics": "C",
       "phonicsSound": "c",
       "sentence": "The little car goes zoom!",
-      "image": "./assets/images/car.svg",
+      "image": "./assets/images/car.webp",
       "fallbackEmoji": "🚗",
       "confusables": [
         "daily_hat",
@@ -541,7 +541,7 @@
       "phonics": "B",
       "phonicsSound": "b",
       "sentence": "Let us read a fun book.",
-      "image": "./assets/images/book.svg",
+      "image": "./assets/images/book.webp",
       "fallbackEmoji": "📖",
       "confusables": [
         "daily_hat",
@@ -557,7 +557,7 @@
       "phonics": "S",
       "phonicsSound": "s",
       "sentence": "The warm sun is smiling.",
-      "image": "./assets/images/sun.svg",
+      "image": "./assets/images/sun.webp",
       "fallbackEmoji": "☀️",
       "confusables": [
         "daily_tree",
@@ -573,7 +573,7 @@
       "phonics": "H",
       "phonicsSound": "h",
       "sentence": "Put on your cozy hat.",
-      "image": "./assets/images/hat.svg",
+      "image": "./assets/images/hat.webp",
       "fallbackEmoji": "🎩",
       "confusables": [
         "daily_book",
@@ -589,7 +589,7 @@
       "phonics": "M",
       "phonicsSound": "m",
       "sentence": "Drink a cup of fresh milk.",
-      "image": "./assets/images/milk.svg",
+      "image": "./assets/images/milk.webp",
       "fallbackEmoji": "🥛",
       "confusables": [
         "daily_book",
@@ -605,7 +605,7 @@
       "phonics": "T",
       "phonicsSound": "t",
       "sentence": "Look at the big green tree.",
-      "image": "./assets/images/tree.svg",
+      "image": "./assets/images/tree.webp",
       "fallbackEmoji": "🌳",
       "confusables": [
         "daily_sun",
@@ -621,7 +621,7 @@
       "phonics": "C",
       "phonicsSound": "c",
       "sentence": "Tick-tock goes the round clock!",
-      "image": "./assets/images/clock.svg",
+      "image": "./assets/images/clock.webp",
       "fallbackEmoji": "⏰",
       "confusables": [
         "daily_sun",
@@ -637,7 +637,7 @@
       "phonics": "U",
       "phonicsSound": "u",
       "sentence": "Open your umbrella in the rain.",
-      "image": "./assets/images/umbrella.svg",
+      "image": "./assets/images/umbrella.webp",
       "fallbackEmoji": "☂️",
       "confusables": [
         "daily_hat",
@@ -653,7 +653,7 @@
       "phonics": "B",
       "phonicsSound": "b",
       "sentence": "The little boat sails on water.",
-      "image": "./assets/images/boat.svg",
+      "image": "./assets/images/boat.webp",
       "fallbackEmoji": "⛵",
       "confusables": [
         "vehicle_plane",
@@ -669,7 +669,7 @@
       "phonics": "F",
       "phonicsSound": "f",
       "sentence": "The red firetruck goes wee-woo!",
-      "image": "./assets/images/firetruck.svg",
+      "image": "./assets/images/firetruck.webp",
       "fallbackEmoji": "🚒",
       "confusables": [
         "vehicle_train",
@@ -685,7 +685,7 @@
       "phonics": "H",
       "phonicsSound": "h",
       "sentence": "The helicopter flies up high.",
-      "image": "./assets/images/helicopter.svg",
+      "image": "./assets/images/helicopter.webp",
       "fallbackEmoji": "🚁",
       "confusables": [
         "vehicle_plane",
@@ -701,7 +701,7 @@
       "phonics": "P",
       "phonicsSound": "p",
       "sentence": "The big plane flies in the sky.",
-      "image": "./assets/images/plane.svg",
+      "image": "./assets/images/plane.webp",
       "fallbackEmoji": "✈️",
       "confusables": [
         "vehicle_helicopter",
@@ -717,7 +717,7 @@
       "phonics": "R",
       "phonicsSound": "r",
       "sentence": "The rocket blasts off to space!",
-      "image": "./assets/images/rocket.svg",
+      "image": "./assets/images/rocket.webp",
       "fallbackEmoji": "🚀",
       "confusables": [
         "vehicle_plane",
@@ -733,7 +733,7 @@
       "phonics": "T",
       "phonicsSound": "t",
       "sentence": "The long train goes choo-choo!",
-      "image": "./assets/images/train.svg",
+      "image": "./assets/images/train.webp",
       "fallbackEmoji": "🚂",
       "confusables": [
         "vehicle_firetruck",
@@ -749,7 +749,7 @@
       "phonics": "B",
       "phonicsSound": "b",
       "sentence": "The yellow school bus goes beep-beep!",
-      "image": "./assets/images/bus.svg",
+      "image": "./assets/images/bus.webp",
       "fallbackEmoji": "🚌",
       "confusables": [
         "vehicle_van",
@@ -765,7 +765,7 @@
       "phonics": "V",
       "phonicsSound": "v",
       "sentence": "Our family rides in the blue van.",
-      "image": "./assets/images/van.svg",
+      "image": "./assets/images/van.webp",
       "fallbackEmoji": "🚐",
       "confusables": [
         "vehicle_bus",
@@ -781,7 +781,7 @@
       "phonics": "C",
       "phonicsSound": "c",
       "sentence": "Happy birthday! Yummy cake!",
-      "image": "./assets/images/cake.svg",
+      "image": "./assets/images/cake.webp",
       "fallbackEmoji": "🍰",
       "confusables": [
         "food_icecream",
@@ -797,7 +797,7 @@
       "phonics": "E",
       "phonicsSound": "e",
       "sentence": "Crack an egg for breakfast.",
-      "image": "./assets/images/egg.svg",
+      "image": "./assets/images/egg.webp",
       "fallbackEmoji": "🥚",
       "confusables": [
         "food_rice",
@@ -813,7 +813,7 @@
       "phonics": "I",
       "phonicsSound": "i",
       "sentence": "The cold ice cream is sweet.",
-      "image": "./assets/images/icecream.svg",
+      "image": "./assets/images/icecream.webp",
       "fallbackEmoji": "🍦",
       "confusables": [
         "food_cake",
@@ -829,7 +829,7 @@
       "phonics": "N",
       "phonicsSound": "n",
       "sentence": "Slurp the warm yummy noodles!",
-      "image": "./assets/images/noodle.svg",
+      "image": "./assets/images/noodle.webp",
       "fallbackEmoji": "🍜",
       "confusables": [
         "food_rice",
@@ -845,7 +845,7 @@
       "phonics": "P",
       "phonicsSound": "p",
       "sentence": "Let us share a cheesy pizza.",
-      "image": "./assets/images/pizza.svg",
+      "image": "./assets/images/pizza.webp",
       "fallbackEmoji": "🍕",
       "confusables": [
         "food_cake",
@@ -861,7 +861,7 @@
       "phonics": "R",
       "phonicsSound": "r",
       "sentence": "Eat a warm bowl of rice.",
-      "image": "./assets/images/rice.svg",
+      "image": "./assets/images/rice.webp",
       "fallbackEmoji": "🍚",
       "confusables": [
         "food_noodle",
@@ -877,7 +877,7 @@
       "phonics": "B",
       "phonicsSound": "b",
       "sentence": "Soft warm bread smells so good!",
-      "image": "./assets/images/bread.svg",
+      "image": "./assets/images/bread.webp",
       "fallbackEmoji": "🍞",
       "confusables": [
         "food_cake",
@@ -893,7 +893,7 @@
       "phonics": "J",
       "phonicsSound": "j",
       "sentence": "Sip a glass of sweet orange juice.",
-      "image": "./assets/images/juice.svg",
+      "image": "./assets/images/juice.webp",
       "fallbackEmoji": "🧃",
       "confusables": [
         "food_icecream",
@@ -909,7 +909,7 @@
       "phonics": "C",
       "phonicsSound": "c",
       "sentence": "A soft white cloud floats by.",
-      "image": "./assets/images/cloud.svg",
+      "image": "./assets/images/cloud.webp",
       "fallbackEmoji": "☁️",
       "confusables": [
         "nature_rain",
@@ -925,7 +925,7 @@
       "phonics": "F",
       "phonicsSound": "f",
       "sentence": "Smell the pretty pink flower.",
-      "image": "./assets/images/flower.svg",
+      "image": "./assets/images/flower.webp",
       "fallbackEmoji": "🌸",
       "confusables": [
         "nature_leaf",
@@ -941,7 +941,7 @@
       "phonics": "L",
       "phonicsSound": "l",
       "sentence": "A green leaf falls from the tree.",
-      "image": "./assets/images/leaf.svg",
+      "image": "./assets/images/leaf.webp",
       "fallbackEmoji": "🍃",
       "confusables": [
         "nature_flower",
@@ -957,7 +957,7 @@
       "phonics": "M",
       "phonicsSound": "m",
       "sentence": "Good night, bright yellow moon.",
-      "image": "./assets/images/moon.svg",
+      "image": "./assets/images/moon.webp",
       "fallbackEmoji": "🌙",
       "confusables": [
         "nature_star",
@@ -973,7 +973,7 @@
       "phonics": "R",
       "phonicsSound": "r",
       "sentence": "Pitter-patter goes the rain!",
-      "image": "./assets/images/rain.svg",
+      "image": "./assets/images/rain.webp",
       "fallbackEmoji": "🌧️",
       "confusables": [
         "nature_cloud",
@@ -989,7 +989,7 @@
       "phonics": "S",
       "phonicsSound": "s",
       "sentence": "Twinkle, twinkle, little star!",
-      "image": "./assets/images/star.svg",
+      "image": "./assets/images/star.webp",
       "fallbackEmoji": "⭐",
       "confusables": [
         "nature_moon",
@@ -1005,7 +1005,7 @@
       "phonics": "R",
       "phonicsSound": "r",
       "sentence": "A colorful rainbow shines in the sky!",
-      "image": "./assets/images/rainbow.svg",
+      "image": "./assets/images/rainbow.webp",
       "fallbackEmoji": "🌈",
       "confusables": [
         "nature_cloud",
@@ -1021,7 +1021,7 @@
       "phonics": "I",
       "phonicsSound": "i",
       "sentence": "A cozy snow igloo keeps us warm.",
-      "image": "./assets/images/igloo.svg",
+      "image": "./assets/images/igloo.webp",
       "fallbackEmoji": "🏔️",
       "confusables": [
         "nature_cloud",
@@ -1037,7 +1037,7 @@
       "phonics": "E",
       "phonicsSound": "e",
       "sentence": "I listen with my little ear.",
-      "image": "./assets/images/ear.svg",
+      "image": "./assets/images/ear.webp",
       "fallbackEmoji": "👂",
       "confusables": [
         "body_nose",
@@ -1053,7 +1053,7 @@
       "phonics": "F",
       "phonicsSound": "f",
       "sentence": "Stomp your happy little foot!",
-      "image": "./assets/images/foot.svg",
+      "image": "./assets/images/foot.webp",
       "fallbackEmoji": "🦶",
       "confusables": [
         "body_hand",
@@ -1069,7 +1069,7 @@
       "phonics": "H",
       "phonicsSound": "h",
       "sentence": "Wave hello with your hand!",
-      "image": "./assets/images/hand.svg",
+      "image": "./assets/images/hand.webp",
       "fallbackEmoji": "🖐️",
       "confusables": [
         "body_foot",
@@ -1085,7 +1085,7 @@
       "phonics": "M",
       "phonicsSound": "m",
       "sentence": "Open your mouth and smile.",
-      "image": "./assets/images/mouth.svg",
+      "image": "./assets/images/mouth.webp",
       "fallbackEmoji": "👄",
       "confusables": [
         "body_teeth",
@@ -1101,7 +1101,7 @@
       "phonics": "N",
       "phonicsSound": "n",
       "sentence": "Touch your cute little nose!",
-      "image": "./assets/images/nose.svg",
+      "image": "./assets/images/nose.webp",
       "fallbackEmoji": "👃",
       "confusables": [
         "body_ear",
@@ -1117,7 +1117,7 @@
       "phonics": "T",
       "phonicsSound": "t",
       "sentence": "Brush your shiny white teeth!",
-      "image": "./assets/images/teeth.svg",
+      "image": "./assets/images/teeth.webp",
       "fallbackEmoji": "🦷",
       "confusables": [
         "body_mouth",
@@ -1133,7 +1133,7 @@
       "phonics": "E",
       "phonicsSound": "e",
       "sentence": "I see the world with my bright eye.",
-      "image": "./assets/images/eye.svg",
+      "image": "./assets/images/eye.webp",
       "fallbackEmoji": "👁️",
       "confusables": [
         "body_nose",
@@ -1149,7 +1149,7 @@
       "phonics": "A",
       "phonicsSound": "a",
       "sentence": "Lift your strong arm up high!",
-      "image": "./assets/images/arm.svg",
+      "image": "./assets/images/arm.webp",
       "fallbackEmoji": "💪",
       "confusables": [
         "body_hand",
@@ -1165,7 +1165,7 @@
       "phonics": "B",
       "phonicsSound": "b",
       "sentence": "Bounce the colorful round ball!",
-      "image": "./assets/images/ball.svg",
+      "image": "./assets/images/ball.webp",
       "fallbackEmoji": "⚽",
       "confusables": [
         "toy_yoyo",
@@ -1181,7 +1181,7 @@
       "phonics": "D",
       "phonicsSound": "d",
       "sentence": "Boom-boom goes the big drum!",
-      "image": "./assets/images/drum.svg",
+      "image": "./assets/images/drum.webp",
       "fallbackEmoji": "🥁",
       "confusables": [
         "toy_ball",
@@ -1197,7 +1197,7 @@
       "phonics": "K",
       "phonicsSound": "k",
       "sentence": "Fly the kite up in the wind!",
-      "image": "./assets/images/kite.svg",
+      "image": "./assets/images/kite.webp",
       "fallbackEmoji": "🪁",
       "confusables": [
         "toy_ball",
@@ -1213,7 +1213,7 @@
       "phonics": "P",
       "phonicsSound": "p",
       "sentence": "Let us finish the fun puzzle.",
-      "image": "./assets/images/puzzle.svg",
+      "image": "./assets/images/puzzle.webp",
       "fallbackEmoji": "🧩",
       "confusables": [
         "toy_robot",
@@ -1229,7 +1229,7 @@
       "phonics": "R",
       "phonicsSound": "r",
       "sentence": "The friendly robot says beep-boop!",
-      "image": "./assets/images/robot.svg",
+      "image": "./assets/images/robot.webp",
       "fallbackEmoji": "🤖",
       "confusables": [
         "toy_drum",
@@ -1245,7 +1245,7 @@
       "phonics": "Y",
       "phonicsSound": "y",
       "sentence": "The yo-yo goes down and up!",
-      "image": "./assets/images/yoyo.svg",
+      "image": "./assets/images/yoyo.webp",
       "fallbackEmoji": "🪀",
       "confusables": [
         "toy_ball",
@@ -1261,7 +1261,7 @@
       "phonics": "T",
       "phonicsSound": "t",
       "sentence": "Hug your soft brown teddy bear!",
-      "image": "./assets/images/teddy.svg",
+      "image": "./assets/images/teddy.webp",
       "fallbackEmoji": "🧸",
       "confusables": [
         "toy_robot",
@@ -1277,7 +1277,7 @@
       "phonics": "B",
       "phonicsSound": "b",
       "sentence": "Stack the colorful wooden blocks tall!",
-      "image": "./assets/images/blocks.svg",
+      "image": "./assets/images/blocks.webp",
       "fallbackEmoji": "🧱",
       "confusables": [
         "toy_puzzle",
@@ -1293,7 +1293,7 @@
       "phonics": "V",
       "phonicsSound": "v",
       "sentence": "The violin plays a gentle sweet song.",
-      "image": "./assets/images/violin.svg",
+      "image": "./assets/images/violin.webp",
       "fallbackEmoji": "🎻",
       "confusables": [
         "toy_drum",
@@ -1309,7 +1309,7 @@
       "phonics": "X",
       "phonicsSound": "x",
       "sentence": "Tap the rainbow xylophone to make music!",
-      "image": "./assets/images/xylophone.svg",
+      "image": "./assets/images/xylophone.webp",
       "fallbackEmoji": "🎵",
       "confusables": [
         "toy_drum",
@@ -1485,7 +1485,7 @@
       "phonics": "S",
       "phonicsSound": "s",
       "sentence": "Put on your clean blue shirt.",
-      "image": "./assets/images/shirt.svg",
+      "image": "./assets/images/shirt.webp",
       "fallbackEmoji": "👕",
       "confusables": [
         "clothes_pants",
@@ -1501,7 +1501,7 @@
       "phonics": "P",
       "phonicsSound": "p",
       "sentence": "Wear your comfy pants to play.",
-      "image": "./assets/images/pants.svg",
+      "image": "./assets/images/pants.webp",
       "fallbackEmoji": "👖",
       "confusables": [
         "clothes_shirt",
@@ -1517,7 +1517,7 @@
       "phonics": "D",
       "phonicsSound": "d",
       "sentence": "Spin around in a pretty pink dress!",
-      "image": "./assets/images/dress.svg",
+      "image": "./assets/images/dress.webp",
       "fallbackEmoji": "👗",
       "confusables": [
         "clothes_shirt",
@@ -1533,7 +1533,7 @@
       "phonics": "S",
       "phonicsSound": "s",
       "sentence": "Tie your sneakers and ready to run!",
-      "image": "./assets/images/shoes.svg",
+      "image": "./assets/images/shoes.webp",
       "fallbackEmoji": "👟",
       "confusables": [
         "clothes_pants",
@@ -1549,7 +1549,7 @@
       "phonics": "S",
       "phonicsSound": "s",
       "sentence": "Warm striped socks keep feet cozy.",
-      "image": "./assets/images/socks.svg",
+      "image": "./assets/images/socks.webp",
       "fallbackEmoji": "🧦",
       "confusables": [
         "clothes_pants",
@@ -1565,7 +1565,7 @@
       "phonics": "J",
       "phonicsSound": "j",
       "sentence": "Zip up your warm yellow jacket.",
-      "image": "./assets/images/jacket.svg",
+      "image": "./assets/images/jacket.webp",
       "fallbackEmoji": "🧥",
       "confusables": [
         "clothes_shirt",
@@ -1581,7 +1581,7 @@
       "phonics": "V",
       "phonicsSound": "v",
       "sentence": "A cozy green vest keeps you warm.",
-      "image": "./assets/images/vest.svg",
+      "image": "./assets/images/vest.webp",
       "fallbackEmoji": "🦺",
       "confusables": [
         "clothes_shirt",
@@ -1597,7 +1597,7 @@
       "phonics": "Z",
       "phonicsSound": "z",
       "sentence": "Zip-zip goes the shiny metal zipper!",
-      "image": "./assets/images/zipper.svg",
+      "image": "./assets/images/zipper.webp",
       "fallbackEmoji": "🤐",
       "confusables": [
         "clothes_jacket",
@@ -1613,7 +1613,7 @@
       "phonics": "M",
       "phonicsSound": "m",
       "sentence": "I love my sweet and kind mom!",
-      "image": "./assets/images/mom.svg",
+      "image": "./assets/images/mom.webp",
       "fallbackEmoji": "👩",
       "confusables": [
         "family_dad",
@@ -1629,7 +1629,7 @@
       "phonics": "D",
       "phonicsSound": "d",
       "sentence": "My fun dad reads stories with me.",
-      "image": "./assets/images/dad.svg",
+      "image": "./assets/images/dad.webp",
       "fallbackEmoji": "👨",
       "confusables": [
         "family_mom",
@@ -1645,7 +1645,7 @@
       "phonics": "B",
       "phonicsSound": "b",
       "sentence": "The tiny baby giggles happily.",
-      "image": "./assets/images/baby.svg",
+      "image": "./assets/images/baby.webp",
       "fallbackEmoji": "👶",
       "confusables": [
         "family_sister",
@@ -1661,7 +1661,7 @@
       "phonics": "S",
       "phonicsSound": "s",
       "sentence": "My sister shares her toys with me.",
-      "image": "./assets/images/sister.svg",
+      "image": "./assets/images/sister.webp",
       "fallbackEmoji": "👧",
       "confusables": [
         "family_brother",
@@ -1677,7 +1677,7 @@
       "phonics": "B",
       "phonicsSound": "b",
       "sentence": "My brother loves to play soccer.",
-      "image": "./assets/images/brother.svg",
+      "image": "./assets/images/brother.webp",
       "fallbackEmoji": "👦",
       "confusables": [
         "family_sister",
@@ -1693,7 +1693,7 @@
       "phonics": "G",
       "phonicsSound": "g",
       "sentence": "Grandma bakes yummy warm cookies.",
-      "image": "./assets/images/grandma.svg",
+      "image": "./assets/images/grandma.webp",
       "fallbackEmoji": "👵",
       "confusables": [
         "family_mom",
@@ -1709,7 +1709,7 @@
       "phonics": "G",
       "phonicsSound": "g",
       "sentence": "Grandpa tells funny adventures.",
-      "image": "./assets/images/grandpa.svg",
+      "image": "./assets/images/grandpa.webp",
       "fallbackEmoji": "👴",
       "confusables": [
         "family_dad",
@@ -1725,7 +1725,7 @@
       "phonics": "U",
       "phonicsSound": "u",
       "sentence": "My friendly uncle brings fun games!",
-      "image": "./assets/images/uncle.svg",
+      "image": "./assets/images/uncle.webp",
       "fallbackEmoji": "🧔",
       "confusables": [
         "family_dad",
@@ -1741,7 +1741,7 @@
       "phonics": "B",
       "phonicsSound": "b",
       "sentence": "Time to sleep in my cozy bed.",
-      "image": "./assets/images/bed.svg",
+      "image": "./assets/images/bed.webp",
       "fallbackEmoji": "🛏️",
       "confusables": [
         "home_chair",
@@ -1757,7 +1757,7 @@
       "phonics": "C",
       "phonicsSound": "c",
       "sentence": "Sit nicely on the little wooden chair.",
-      "image": "./assets/images/chair.svg",
+      "image": "./assets/images/chair.webp",
       "fallbackEmoji": "🪑",
       "confusables": [
         "home_table",
@@ -1773,7 +1773,7 @@
       "phonics": "T",
       "phonicsSound": "t",
       "sentence": "We eat dinner around the big table.",
-      "image": "./assets/images/table.svg",
+      "image": "./assets/images/table.webp",
       "fallbackEmoji": "🍽️",
       "confusables": [
         "home_chair",
@@ -1789,7 +1789,7 @@
       "phonics": "C",
       "phonicsSound": "c",
       "sentence": "Drink water from your happy cup.",
-      "image": "./assets/images/cup.svg",
+      "image": "./assets/images/cup.webp",
       "fallbackEmoji": "🥤",
       "confusables": [
         "home_soap",
@@ -1805,7 +1805,7 @@
       "phonics": "D",
       "phonicsSound": "d",
       "sentence": "Knock, knock on the wooden door!",
-      "image": "./assets/images/door.svg",
+      "image": "./assets/images/door.webp",
       "fallbackEmoji": "🚪",
       "confusables": [
         "home_window",
@@ -1821,7 +1821,7 @@
       "phonics": "K",
       "phonicsSound": "k",
       "sentence": "Turn the golden key to open the door.",
-      "image": "./assets/images/key.svg",
+      "image": "./assets/images/key.webp",
       "fallbackEmoji": "🔑",
       "confusables": [
         "home_door",
@@ -1837,7 +1837,7 @@
       "phonics": "L",
       "phonicsSound": "l",
       "sentence": "The glowing lamp lights up the room.",
-      "image": "./assets/images/lamp.svg",
+      "image": "./assets/images/lamp.webp",
       "fallbackEmoji": "💡",
       "confusables": [
         "home_table",
@@ -1853,7 +1853,7 @@
       "phonics": "S",
       "phonicsSound": "s",
       "sentence": "Wash your hands with bubbly pink soap!",
-      "image": "./assets/images/soap.svg",
+      "image": "./assets/images/soap.webp",
       "fallbackEmoji": "🧼",
       "confusables": [
         "home_cup",
@@ -1869,7 +1869,7 @@
       "phonics": "W",
       "phonicsSound": "w",
       "sentence": "Look outside through the sunny window.",
-      "image": "./assets/images/window.svg",
+      "image": "./assets/images/window.webp",
       "fallbackEmoji": "🪟",
       "confusables": [
         "home_door",
@@ -1885,7 +1885,7 @@
       "phonics": "Q",
       "phonicsSound": "q",
       "sentence": "Snuggle under the warm patchwork quilt!",
-      "image": "./assets/images/quilt.svg",
+      "image": "./assets/images/quilt.webp",
       "fallbackEmoji": "🛌",
       "confusables": [
         "home_bed",

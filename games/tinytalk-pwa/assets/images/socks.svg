@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Socks">
-<path d="M76 34 L126 34 L126 114 C126 140 108 162 78 166 C50 170 36 150 44 132 C50 118 66 112 76 106 Z" fill="#51CF66" stroke="#3B2F2F" stroke-width="6" stroke-linejoin="round"/>
-  <rect x="76" y="48" width="50" height="14" fill="#FFD43B" stroke="#3B2F2F" stroke-width="4.5"/>
-  <rect x="76" y="72" width="50" height="14" fill="#FFFFFF" stroke="#3B2F2F" stroke-width="4.5"/>
-  <path d="M44 132 C54 128 66 144 62 165 C44 162 36 148 44 132 Z" fill="#FF6B6B" stroke="#3B2F2F" stroke-width="4.5"/>
-</svg>

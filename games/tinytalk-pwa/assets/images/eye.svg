@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Eye">
-<path d="M22 104 Q100 36 178 104 Q100 172 22 104 Z" fill="#FFFFFF" stroke="#3B2F2F" stroke-width="6" stroke-linejoin="round"/>
-  <circle cx="100" cy="104" r="36" fill="#4DABF7" stroke="#3B2F2F" stroke-width="5.5"/>
-  <circle cx="100" cy="104" r="18" fill="#3B2F2F"/>
-  <circle cx="90" cy="92" r="7" fill="#FFFFFF"/>
-  <circle cx="110" cy="112" r="3.5" fill="#FFFFFF"/>
-  <path d="M52 62 L44 48 M82 50 L80 34 M118 50 L120 34 M148 62 L156 48" stroke="#3B2F2F" stroke-width="5.5" stroke-linecap="round"/>
-</svg>
