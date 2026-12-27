@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import {
+  getSymbolsForLevel,
+  buildListeningQuestion,
+  createListeningRound,
+  createToneRideRound,
+  generateMathChallenge,
+} from '../games/zhuyin-play/js/game.js';
+import { ProgressStore, STORAGE_KEY, SCHEMA_VERSION } from '../games/zhuyin-play/js/storage.js';
+import { ParticleSystem } from '../games/zhuyin-play/js/engine/particles.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const zhuyinDir = path.resolve(__dirname, '../games/zhuyin-play');
+const db = JSON.parse(fs.readFileSync(path.join(zhuyinDir, 'data/zhuyin_db.json'), 'utf8'));
+
+function createMemoryStorage() {
+  const map = new Map();
+  return {
+    getItem(k) { return map.has(k) ? map.get(k) : null; },
+    setItem(k, v) { map.set(k, String(v)); },
+    removeItem(k) { map.delete(k); },
+  };
+}
+
+test('zhuyin_db.json contains all 37 unique symbols, 5 tones, and 3 tone families', () => {
+  assert.equal(db.symbols.length, 37);
+  assert.equal(db.tones.length, 5);
+  assert.equal(db.tone_families.length, 3);
+  assert.equal(new Set(db.symbols.map((s) => s.id)).size, 37);
+});
+
+test('Listening Quiz Level 1 (3 cross-type options) and Level 3 (4 confusable options)', () => {
+  const bo = db.symbols.find((s) => s.id === 'zy_01');
+  const q1 = buildListeningQuestion(db.symbols, 1, bo);
+  assert.equal(q1.options.length, 3);
+  assert.ok(q1.options.filter((o) => o.id !== bo.id).every((d) => d.type !== bo.type));
+
+  const zhi = db.symbols.find((s) => s.id === 'zy_15');
+  const q3 = buildListeningQuestion(db.symbols, 3, zhi);
+  assert.equal(q3.options.length, 4);
+  const dIds = new Set(q3.options.filter((o) => o.id !== zhi.id).map((o) => o.id));
+  for (const cId of zhi.confusables) assert.ok(dIds.has(cId));
+});
+
+test('Listening Quiz weakness-first weighting and Tone Ride 5-tone coverage', () => {
+  const progress = {
+    zy_01: { stars: 3, correctCount: 6, wrongCount: 0 },
+    zy_03: { stars: 0, correctCount: 0, wrongCount: 4 },
+  };
+  const round = createListeningRound(db.symbols, 1, 5, Math.random, progress);
+  assert.equal(round.length, 5);
+  assert.ok(round.some((q) => q.target.id === 'zy_03'));
+
+  const toneRound = createToneRideRound(db.tones, db.tone_families, 5);
+  assert.equal(toneRound.length, 5);
+  assert.equal(new Set(toneRound.map((q) => q.targetTone.id)).size, 5);
+});
+
+test('ProgressStore stars, backup JSON, ParticleSystem, and math challenge', () => {
+  const mem = createMemoryStorage();
+  const store = new ProgressStore(mem);
+  store.recordAttempt('zy_01', true);
+  const r2 = store.recordAttempt('zy_01', true);
+  assert.equal(r2.entry.stars, 1);
+  assert.equal(JSON.parse(mem.getItem(STORAGE_KEY)).schemaVersion, SCHEMA_VERSION);
+
+  const ps = new ParticleSystem(null, 40);
+  ps.emitCelebration(50, 50, 10);
+  assert.equal(ps.getParticleCount(), 10);
+  ps.update(2.0);
+  assert.equal(ps.getParticleCount(), 0);
+
+  const m = generateMathChallenge();
+  assert.equal(m.answer, m.a + m.b);
+});
+
+test('all 127 Zhuyin hybrid audio MP3 files exist in monorepo', () => {
+  const audioDir = path.join(zhuyinDir, 'assets/audio');
+  const expected = ['encourage_retry.mp3'];
+  for (const sym of db.symbols) {
+    expected.push(`${sym.id}.mp3`, `${sym.id}_w1.mp3`, `${sym.id}_w2.mp3`);
+  }
+  for (const fam of db.tone_families) {
+    for (const item of fam.items) expected.push(`${fam.id}_${item.toneId}.mp3`);
+  }
+  assert.equal(expected.length, 127);
+  for (const f of expected) {
+    assert.ok(fs.existsSync(path.join(audioDir, f)), `Missing ${f}`);
+  }
+});

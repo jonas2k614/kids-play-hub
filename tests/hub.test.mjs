@@ -46,10 +46,7 @@ test('Hub manifest.json and icons are valid and use relative paths', () => {
   }
 });
 
-test('Assembled _site bundle contains both embedded games when HUB_SITE_DIR is set', () => {
-  const siteDir = process.env.HUB_SITE_DIR ? path.resolve(rootDir, process.env.HUB_SITE_DIR) : null;
-  if (!siteDir) return;
-
+test('Monorepo directly contains both embedded games and core data/assets', () => {
   const required = [
     'index.html',
     'style.css',
@@ -61,9 +58,10 @@ test('Assembled _site bundle contains both embedded games when HUB_SITE_DIR is s
     'games/zhuyin-play/assets/audio/zy_01.mp3',
     'games/tinytalk-pwa/index.html',
     'games/tinytalk-pwa/data/vocab_db.json',
+    'games/tinytalk-pwa/assets/icons/icon-192.png',
   ];
 
   for (const rel of required) {
-    assert.ok(fs.existsSync(path.join(siteDir, rel)), `Missing assembled file: ${rel}`);
+    assert.ok(fs.existsSync(path.join(rootDir, rel)), `Missing monorepo file: ${rel}`);
   }
 });
