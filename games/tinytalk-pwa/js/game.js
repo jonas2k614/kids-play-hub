@@ -166,6 +166,18 @@ export function getCorrectSpeech(item, mode) {
   return `Yay! ${item.word}!`;
 }
 
+export function getWrongChoiceSpeech(chosen, target, mode, includePrompt = false) {
+  const base =
+    mode === 'phonics'
+      ? `That is ${chosen.word}, ${chosen.phonics}! Try again!`
+      : `That is ${chosen.word}! Try again!`;
+
+  if (includePrompt && target) {
+    return `${base} ${getPromptSpeech(target, mode)}`;
+  }
+  return base;
+}
+
 export function getMasteryStatus(record) {
   if (!record || record.seen === 0) {
     return { code: 'unseen', label: '尚未練習', stars: 0 };

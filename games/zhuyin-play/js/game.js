@@ -147,6 +147,26 @@ export function createToneRideRound(tones, toneFamilies, roundSize = 5, rng = Ma
   return questions;
 }
 
+export function createSpeakRound(allSymbols, level, roundSize = 5, rng = Math.random, progress = null) {
+  const pool = getSymbolsForLevel(allSymbols, level).filter(
+    (s) => Array.isArray(s.words) && s.words.length > 0,
+  );
+  if (pool.length === 0) return [];
+
+  const round = createListeningRound(pool, level, roundSize, rng, progress);
+  return round.map((q) => {
+    const words = q.target.words;
+    const wordIndex = Math.floor(rng() * words.length);
+    return {
+      symbol: q.target,
+      word: words[wordIndex],
+      wordIndex,
+      attempts: 0,
+      solved: false,
+    };
+  });
+}
+
 export function generateMathChallenge(rng = Math.random) {
   const a = 4 + Math.floor(rng() * 6); // 4..9
   const b = 3 + Math.floor(rng() * 6); // 3..8

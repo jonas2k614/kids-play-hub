@@ -291,20 +291,20 @@ body::before {
 .mode-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 12px;
   width: 100%;
   max-width: 520px;
   margin: 0 auto;
 }
 
 .mode-card {
-  min-height: 92px;
+  min-height: 76px;
   border-radius: var(--radius-xl);
   border: 4px solid transparent;
-  padding: 16px 22px;
+  padding: 12px 18px;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   text-align: left;
   cursor: pointer;
   box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.8), var(--shadow-btn);
@@ -331,6 +331,12 @@ body::before {
   background: linear-gradient(135deg, #FDF7FF 0%, #F1E4FF 55%, #FFE8F1 100%);
   border-color: #C4A5F8;
   box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.85), 0 6px 0 #AB85EB;
+}
+
+.mode-speak {
+  background: linear-gradient(135deg, #FFF7F0 0%, #FFE4CC 55%, #FFD8E2 100%);
+  border-color: #FFA96B;
+  box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.85), 0 6px 0 #F08A4B;
 }
 
 .mode-icon {
@@ -1066,6 +1072,141 @@ body::before {
   letter-spacing: 1px;
 }
 
+/* ================= SPEAK PRACTICE VIEW ================= */
+.speak-word-card {
+  width: 100%;
+  max-width: 420px;
+  flex: 1 1 auto;
+  max-height: 310px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF5 100%);
+  border: 5px solid #FFA96B;
+  border-radius: var(--radius-xl);
+  box-shadow: inset 0 6px 14px rgba(255, 255, 255, 0.9), var(--shadow-card);
+  padding: 14px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.speak-word-card:active {
+  transform: scale(0.97);
+}
+
+.speak-word-card.is-correct {
+  border-color: var(--accent-green);
+  background: linear-gradient(180deg, #FFFFFF 0%, #E6FAEE 100%);
+  box-shadow: 0 0 0 6px rgba(46, 204, 113, 0.22), var(--shadow-card);
+}
+
+.speak-word-emoji {
+  font-size: clamp(64px, 17vw, 92px);
+  line-height: 1.08;
+}
+
+.speak-word-text {
+  font-size: clamp(36px, 9vw, 48px);
+  font-weight: 900;
+  color: var(--ink-primary);
+  line-height: 1.1;
+}
+
+.speak-word-zhuyin {
+  font-size: clamp(20px, 4.8vw, 25px);
+  font-weight: 800;
+  color: #E67E22;
+  background: #FFF4E6;
+  padding: 5px 18px;
+  border-radius: 999px;
+  letter-spacing: 2px;
+}
+
+.speak-feedback-banner {
+  max-width: 420px;
+  text-align: center;
+  font-size: clamp(15px, 3.8vw, 19px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.speak-feedback-banner.is-listening {
+  background: #FFF4E6;
+  border-color: #FF922B;
+  color: #D9480F;
+}
+
+.speak-feedback-banner.is-success {
+  background: #E6FAEE;
+  border-color: var(--accent-green);
+  color: #1E8449;
+}
+
+.speak-feedback-banner.is-retry {
+  background: #FFF9DB;
+  border-color: #F0C24B;
+  color: #8A5A00;
+}
+
+.mic-btn {
+  min-width: 122px;
+  min-height: 92px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 4px solid #F08A4B;
+  background: linear-gradient(180deg, #FFB36B 0%, #F76707 100%);
+  color: #FFFFFF;
+  text-shadow: 0 2px 4px rgba(130, 50, 10, 0.25);
+  box-shadow: inset 0 5px 12px rgba(255, 255, 255, 0.55), 0 7px 0 #C94D00, 0 12px 24px rgba(247, 103, 7, 0.32);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.2s ease;
+}
+
+.mic-btn:active {
+  transform: translateY(4px) scale(0.96);
+  box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.5), 0 3px 0 #C94D00;
+}
+
+.mic-btn.is-listening {
+  border-color: #FF8787;
+  background: linear-gradient(180deg, #FF6B6B 0%, #E03131 100%);
+  box-shadow: 0 0 0 10px rgba(255, 107, 107, 0.28), 0 7px 0 #A61E1E;
+  animation: zhuyinMicPulse 1.05s ease-in-out infinite;
+}
+
+@keyframes zhuyinMicPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255, 107, 107, 0.32), 0 7px 0 #A61E1E; }
+  50% { transform: scale(1.06); box-shadow: 0 0 0 16px rgba(255, 107, 107, 0.12), 0 7px 0 #A61E1E; }
+}
+
+.speak-pass-btn {
+  min-width: 82px;
+  height: 76px;
+  padding: 6px 12px;
+  border-radius: 24px;
+  border: 4px solid #F0C24B;
+  background: linear-gradient(180deg, #FFF4B8 0%, #FFD86B 100%);
+  color: var(--ink-primary);
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 6px 0 #D9A62E;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.speak-pass-btn:active {
+  transform: translateY(3px);
+}
+
 /* ================= LANDSCAPE ADAPTIVE LAYOUT (Android phones) ================= */
 @media (orientation: landscape) and (max-height: 620px) {
   .app-shell {
@@ -1104,7 +1245,7 @@ body::before {
   }
 
   .home-hero {
-    flex: 0 0 40%;
+    flex: 0 0 36%;
   }
 
   .home-subtitle {
@@ -1114,20 +1255,54 @@ body::before {
 
   .mode-grid {
     flex: 1;
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
 
   .mode-card {
-    min-height: 70px;
-    padding: 10px 16px;
+    min-height: 74px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .mode-icon {
+    font-size: 34px;
+  }
+
+  .mode-text strong {
+    font-size: 19px;
+  }
+
+  .mode-text small {
+    font-size: 13px;
   }
 
   .view-explore,
   .view-quiz,
-  .view-tone {
+  .view-tone,
+  .view-speak {
     flex-direction: row;
     align-items: stretch;
     gap: 14px;
+  }
+
+  .speak-word-card {
+    max-height: none;
+    padding: 10px 16px;
+  }
+
+  .speak-word-emoji {
+    font-size: 54px;
+  }
+
+  .speak-word-text {
+    font-size: 32px;
+  }
+
+  .mic-btn {
+    min-width: 96px;
+    min-height: 78px;
+    padding: 8px 16px;
   }
 
   .play-stage {

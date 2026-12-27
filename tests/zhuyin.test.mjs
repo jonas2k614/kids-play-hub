@@ -9,8 +9,10 @@ import {
   buildListeningQuestion,
   createListeningRound,
   createToneRideRound,
+  createSpeakRound,
   generateMathChallenge,
 } from '../games/zhuyin-play/js/game.js';
+import { matchZhuyinWordSpeech } from '../games/zhuyin-play/js/speech.js';
 import { ProgressStore, STORAGE_KEY, SCHEMA_VERSION } from '../games/zhuyin-play/js/storage.js';
 import { ParticleSystem } from '../games/zhuyin-play/js/engine/particles.js';
 
@@ -113,4 +115,21 @@ test('all 201 Zhuyin hybrid audio MP3 files exist and are non-empty in monorepo'
     assert.ok(fs.existsSync(full), `Missing ${f}`);
     assert.ok(fs.statSync(full).size > 500, `Audio file too small / corrupted: ${f}`);
   }
+});
+
+test('Zhuyin createSpeakRound and matchZhuyinWordSpeech handle exact, homophone, and wrong transcripts', () => {
+  const round = createSpeakRound(db.symbols, 2, 5);
+  assert.equal(round.length, 5);
+  for (const q of round) {
+    assert.ok(q.symbol && q.word && q.word.word);
+    assert.ok(q.wordIndex >= 0 && q.wordIndex < 4);
+  }
+
+  const bo = db.symbols.find((s) => s.id === 'zy_01');
+  assert.equal(matchZhuyinWordSpeech({ word: '餅乾' }, bo, ['餅乾']).matched, true);
+  assert.equal(matchZhuyinWordSpeech({ word: '餅乾' }, bo, ['我要吃餅乾']).matched, true);
+  assert.equal(matchZhuyinWordSpeech({ word: '包子' }, bo, ['包字']).matched, true);
+  assert.equal(matchZhuyinWordSpeech({ word: '三明治' }, null, ['3明治']).matched, true);
+  assert.equal(matchZhuyinWordSpeech({ word: '獅子' }, null, ['絲子']).matched, true);
+  assert.equal(matchZhuyinWordSpeech({ word: '蘋果' }, null, ['飛機', '大象']).matched, false);
 });

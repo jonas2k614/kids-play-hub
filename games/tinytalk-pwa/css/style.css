@@ -372,7 +372,7 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 14px;
+  gap: 11px;
   min-height: 0;
 }
 
@@ -380,13 +380,13 @@ img {
   position: relative;
   width: 100%;
   flex: 1;
-  max-height: 142px;
-  min-height: 92px;
+  max-height: 112px;
+  min-height: 76px;
   border-radius: var(--radius-xl);
-  padding: 14px 20px;
+  padding: 11px 18px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   color: var(--white);
   text-align: left;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
@@ -398,17 +398,22 @@ img {
 
 .mode-explore {
   background: linear-gradient(135deg, #4ECDC4 0%, #2CB5AC 100%);
-  box-shadow: 0 8px 0 var(--teal-dark);
+  box-shadow: 0 7px 0 var(--teal-dark);
 }
 
 .mode-listen {
   background: linear-gradient(135deg, #FF7B7B 0%, #FF595E 100%);
-  box-shadow: 0 8px 0 var(--coral-dark);
+  box-shadow: 0 7px 0 var(--coral-dark);
 }
 
 .mode-challenge {
   background: linear-gradient(135deg, #8A7CF6 0%, #6C5CE7 100%);
-  box-shadow: 0 8px 0 var(--violet-dark);
+  box-shadow: 0 7px 0 var(--violet-dark);
+}
+
+.mode-speak {
+  background: linear-gradient(135deg, #FFA94D 0%, #F76707 100%);
+  box-shadow: 0 7px 0 #C94D00;
 }
 
 .mode-card.is-recommended {
@@ -921,6 +926,30 @@ img {
   color: var(--ink-muted);
 }
 
+.quiz-feedback-pill {
+  max-width: 94%;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  text-align: center;
+  border: 3px solid transparent;
+  box-shadow: 0 3px 0 rgba(59, 47, 47, 0.1);
+  flex-shrink: 0;
+}
+
+.quiz-feedback-pill.is-success {
+  background: #EBFBEE;
+  border-color: var(--mint);
+  color: #2B8A3E;
+}
+
+.quiz-feedback-pill.is-retry {
+  background: #FFF9DB;
+  border-color: var(--sun-dark);
+  color: #9C6500;
+}
+
 .quiz-grid {
   width: 100%;
   flex: 1;
@@ -1037,6 +1066,123 @@ img {
   0% { transform: scale(1); }
   45% { transform: scale(1.1); }
   100% { transform: scale(1.03); }
+}
+
+/* ==================== VIEW 4B: SPEAK ALONG (SAY IT!) ==================== */
+.speak-card.is-correct {
+  border-color: var(--mint);
+  background: #EBFBEE;
+  box-shadow: 0 0 0 6px rgba(64, 192, 87, 0.25), 0 11px 0 var(--mint-dark);
+  animation: correctPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.speak-feedback-pill {
+  width: 90%;
+  max-width: 368px;
+  min-height: 48px;
+  border-radius: 24px;
+  background: var(--white);
+  border: 3px solid #FFD8A8;
+  box-shadow: 0 4px 0 rgba(247, 103, 7, 0.18);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.speak-feedback-pill.is-listening {
+  background: #FFF4E6;
+  border-color: #FF922B;
+  color: #D9480F;
+}
+
+.speak-feedback-pill.is-success {
+  background: #EBFBEE;
+  border-color: var(--mint);
+  color: #2B8A3E;
+}
+
+.speak-feedback-pill.is-retry {
+  background: #FFF9DB;
+  border-color: var(--sun-dark);
+  color: #9C6500;
+}
+
+.speak-bottom {
+  gap: 18px;
+}
+
+.mic-main-btn {
+  min-width: 104px;
+  height: 94px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFA94D 0%, #F76707 100%);
+  border: 5px solid var(--white);
+  box-shadow: 0 8px 0 #C94D00, 0 14px 24px rgba(247, 103, 7, 0.32);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.1s ease, background 0.2s ease;
+}
+
+.mic-main-btn:active {
+  transform: translateY(5px) scale(0.96);
+  box-shadow: 0 3px 0 #C94D00;
+}
+
+.mic-main-btn.is-listening {
+  background: linear-gradient(180deg, #FF6B6B 0%, #E03131 100%);
+  box-shadow: 0 0 0 10px rgba(255, 107, 107, 0.28), 0 8px 0 #A61E1E;
+  animation: micPulse 1.05s ease-in-out infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255, 107, 107, 0.32), 0 8px 0 #A61E1E; }
+  50% { transform: scale(1.06); box-shadow: 0 0 0 16px rgba(255, 107, 107, 0.12), 0 8px 0 #A61E1E; }
+}
+
+.mic-icon {
+  font-size: 2.15rem;
+  line-height: 1;
+}
+
+.mic-label {
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.speak-pass-btn {
+  min-width: 74px;
+  height: 68px;
+  padding: 0 14px;
+  border-radius: 24px;
+  background: var(--sun);
+  border: 4px solid var(--white);
+  box-shadow: 0 6px 0 var(--sun-dark);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 900;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: transform 0.1s ease;
+}
+
+.speak-pass-btn:active {
+  transform: translateY(4px);
 }
 
 /* ==================== VIEW 5: CELEBRATION ==================== */

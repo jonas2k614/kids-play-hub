@@ -9,16 +9,24 @@
 import { audio } from './audio.js';
 import { storage } from './storage.js';
 import {
+  EnglishSpeechRecognizer,
+  isSpeechRecognitionSupported,
+  matchEnglishSpeech
+} from './speech.js';
+import {
   ROUND_LENGTH,
   buildQuizRound,
   getPromptSpeech,
   getCorrectSpeech,
+  getWrongChoiceSpeech,
   getMasteryStatus
 } from './game.js';
 
 const TAP_COOLDOWN_MS = 450;
 const PARENT_HOLD_MS = 2000;
 const RING_CIRCUMFERENCE = 2 * Math.PI * 20; // r = 20
+
+const speechRecognizer = new EnglishSpeechRecognizer();
 
 const state = {
   db: null,
@@ -28,7 +36,7 @@ const state = {
   tapLockedUntil: 0,
 
   // Picker state
-  pickerMode: 'explore', // 'explore' | 'listen' | 'challenge'
+  pickerMode: 'explore', // 'explore' | 'listen' | 'challenge' | 'speak'
   challengeSubmode: 'phonics', // 'phonics' | 'sentence'
 
   // Explore state
@@ -42,6 +50,13 @@ const state = {
   quizQuestions: [],
   quizIndex: 0,
   quizAdvancing: false,
+
+  // Speak state
+  speakCategoryId: 'all',
+  speakQuestions: [],
+  speakIndex: 0,
+  speakAdvancing: false,
+  lastRoundType: 'quiz', // 'quiz' | 'speak'
 
   // Celebration state
   lastRewardItem: null,
@@ -101,6 +116,7 @@ function renderArtwork(container, item) {
 
 function showView(viewName) {
   audio.stopSpeech();
+  speechRecognizer.stop();
   state.currentView = viewName;
   document.querySelectorAll('.view').forEach((el) => {
     el.classList.toggle('is-active', el.id === `view-${viewName}`);
@@ -199,6 +215,10 @@ function openPicker(mode) {
     titleEl.textContent = '🎧 Listen & Find';
     submodeBar.classList.add('is-hidden');
     allBtn.classList.remove('is-hidden');
+  } else if (mode === 'speak') {
+    titleEl.textContent = '🎤 Say It!';
+    submodeBar.classList.add('is-hidden');
+    allBtn.classList.remove('is-hidden');
   } else {
     titleEl.textContent = '🔤 ABC & Story';
     state.challengeSubmode = userState.settings.ageLevel === 3 ? 'sentence' : 'phonics';
@@ -244,6 +264,8 @@ function launchCategorySelection(categoryId) {
     startExplore(categoryId);
   } else if (state.pickerMode === 'listen') {
     startQuiz('listen', categoryId);
+  } else if (state.pickerMode === 'speak') {
+    startSpeakRound(categoryId);
   } else {
     startQuiz(state.challengeSubmode, categoryId);
   }
@@ -373,11 +395,26 @@ function speakQuizPrompt() {
   audio.speak(getPromptSpeech(q.target, state.quizMode));
 }
 
+function setQuizFeedback(text = '', variant = '') {
+  const el = $('quiz-feedback');
+  if (!el) return;
+  if (!text) {
+    el.textContent = '';
+    el.classList.add('is-hidden');
+    el.classList.remove('is-success', 'is-retry');
+    return;
+  }
+  el.textContent = text;
+  el.classList.remove('is-hidden', 'is-success', 'is-retry');
+  if (variant) el.classList.add(`is-${variant}`);
+}
+
 function renderQuizQuestion() {
   const q = state.quizQuestions[state.quizIndex];
   if (!q) return;
 
   state.quizAdvancing = false;
+  setQuizFeedback('');
   renderQuizStars();
 
   // Phonics giant initial letter banner
@@ -429,6 +466,7 @@ function handleQuizChoice(option, cardEl) {
     cardEl.classList.add('is-correct');
     triggerStarBurst(cardEl);
     audio.playCorrect();
+    setQuizFeedback(`⭐ ${getCorrectSpeech(q.target, state.quizMode)}`, 'success');
 
     const firstTryCorrect = q.wrongAttempts === 0;
     storage.recordAttempt(q.target.id, {
@@ -453,7 +491,7 @@ function handleQuizChoice(option, cardEl) {
       }
     }, 1450);
   } else {
-    // Wrong — gentle, non-punitive feedback + anti-frustration scaffolding
+    // Wrong — explain what the chosen option is and gently remind to choose again
     q.wrongAttempts += 1;
     q.triedWrongIds.add(option.id);
 
@@ -467,27 +505,35 @@ function handleQuizChoice(option, cardEl) {
     }, 420);
 
     const remainingUntried = q.options.length - q.triedWrongIds.size;
-    if (q.wrongAttempts >= 2 || remainingUntried <= 1) {
-      // Gently highlight the right answer and replay prompt
+    const shouldHint = q.wrongAttempts >= 2 || remainingUntried <= 1;
+
+    const labelText =
+      state.quizMode === 'phonics'
+        ? `💡 That's ${option.word} (${option.phonics})! Try again!`
+        : `💡 That's ${option.word}! Try again!`;
+    setQuizFeedback(labelText, 'retry');
+
+    if (shouldHint) {
+      // Gently highlight the right answer
       const targetCard = document.querySelector(
         `#quiz-grid .quiz-option-card[data-item-id="${q.target.id}"]`
       );
       if (targetCard) {
         targetCard.classList.add('is-hint-glow');
       }
-      setTimeout(() => {
-        if (state.currentView === 'quiz' && !q.solved) {
-          audio.speak(getPromptSpeech(q.target, state.quizMode));
-        }
-      }, 260);
-    } else {
-      audio.speak('Try again!');
     }
+
+    setTimeout(() => {
+      if (state.currentView === 'quiz' && !q.solved) {
+        audio.speak(getWrongChoiceSpeech(option, q.target, state.quizMode, shouldHint));
+      }
+    }, 180);
   }
 }
 
-function finishQuizRound() {
-  const roundItemIds = state.quizQuestions.map((q) => q.target.id);
+function finishQuizRound(roundQuestions = state.quizQuestions, roundType = 'quiz') {
+  state.lastRoundType = roundType;
+  const roundItemIds = roundQuestions.map((q) => q.target.id);
   const allItemIds = state.db.items.map((it) => it.id);
   const reward = storage.awardRoundSticker(roundItemIds, allItemIds);
 
@@ -523,6 +569,205 @@ function finishQuizRound() {
       }
     }
   }, 550);
+}
+
+/* ==================== MODE 4: SAY IT! (VOICE PRACTICE) ==================== */
+
+function startSpeakRound(categoryId) {
+  const userState = storage.getState();
+  state.speakCategoryId = categoryId;
+  state.speakIndex = 0;
+  state.speakAdvancing = false;
+  state.speakQuestions = buildQuizRound({
+    items: state.db.items,
+    categoryId,
+    mode: 'listen',
+    optionCount: 2,
+    mastery: userState.mastery,
+    roundSize: ROUND_LENGTH
+  }).map((q) => ({
+    target: q.target,
+    attempts: 0,
+    solved: false
+  }));
+
+  showView('speak');
+  renderSpeakQuestion();
+}
+
+function renderSpeakStars() {
+  const wrap = $('speak-stars');
+  wrap.innerHTML = '';
+  for (let i = 0; i < state.speakQuestions.length; i += 1) {
+    const star = document.createElement('span');
+    star.className = `q-star${state.speakQuestions[i].solved ? ' is-filled' : ''}`;
+    star.textContent = '⭐';
+    wrap.appendChild(star);
+  }
+}
+
+function setSpeakFeedback(text, variant = '') {
+  const el = $('speak-feedback');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.remove('is-listening', 'is-success', 'is-retry');
+  if (variant) {
+    el.classList.add(`is-${variant}`);
+  }
+}
+
+function setSpeakMicVisual(listening) {
+  const btn = $('btn-speak-mic');
+  const label = $('speak-mic-label');
+  if (!btn || !label) return;
+  btn.classList.toggle('is-listening', listening);
+  label.textContent = listening ? 'Listening...' : 'Speak';
+}
+
+function renderSpeakQuestion() {
+  const q = state.speakQuestions[state.speakIndex];
+  if (!q) return;
+
+  speechRecognizer.stop();
+  state.speakAdvancing = false;
+  setSpeakMicVisual(false);
+  renderSpeakStars();
+
+  const card = $('speak-card');
+  card.classList.remove('is-correct', 'is-bouncing');
+  renderArtwork($('speak-art'), q.target);
+
+  const firstChar = q.target.word.charAt(0);
+  const restChars = q.target.word.slice(1);
+  $('speak-word').innerHTML = `<span class="first-letter">${firstChar}</span>${restChars}`;
+
+  const skipBtn = $('btn-speak-skip');
+  const supported = isSpeechRecognitionSupported();
+  const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+
+  if (!supported) {
+    setSpeakFeedback('此瀏覽器不支援語音辨識，唸完後可按 ⭐ 下一題', 'retry');
+    skipBtn.classList.remove('is-hidden');
+  } else if (offline) {
+    setSpeakFeedback('目前為離線模式，開口說需連網，或唸完按 ⭐ 下一題', 'retry');
+    skipBtn.classList.remove('is-hidden');
+  } else {
+    setSpeakFeedback(`Tap 🎤 and say "${q.target.word}"!`);
+    skipBtn.classList.add('is-hidden');
+  }
+
+  setTimeout(() => {
+    if (state.currentView === 'speak' && !q.solved) {
+      audio.speak(q.target.word);
+    }
+  }, 220);
+}
+
+function completeSpeakQuestion(q, firstTryCorrect) {
+  if (!q || q.solved || state.speakAdvancing) return;
+  q.solved = true;
+  state.speakAdvancing = true;
+  speechRecognizer.stop();
+  setSpeakMicVisual(false);
+
+  const card = $('speak-card');
+  card.classList.add('is-correct');
+  triggerStarBurst(card);
+  audio.playCorrect();
+  setSpeakFeedback(`Awesome! "${q.target.word}"! ⭐`, 'success');
+
+  storage.recordAttempt(q.target.id, {
+    firstTryCorrect,
+    awardStar: true
+  });
+  renderSpeakStars();
+
+  setTimeout(() => {
+    if (state.currentView === 'speak') {
+      audio.speak(`Great job! ${q.target.word}!`);
+    }
+  }, 240);
+
+  setTimeout(() => {
+    if (state.currentView !== 'speak') return;
+    if (state.speakIndex + 1 < state.speakQuestions.length) {
+      state.speakIndex += 1;
+      renderSpeakQuestion();
+    } else {
+      finishQuizRound(state.speakQuestions, 'speak');
+    }
+  }, 1500);
+}
+
+function toggleSpeakListening() {
+  const q = state.speakQuestions[state.speakIndex];
+  if (!q || q.solved || state.speakAdvancing) return;
+
+  if (speechRecognizer.isListening()) {
+    speechRecognizer.stop();
+    setSpeakMicVisual(false);
+    setSpeakFeedback(`Tap 🎤 and say "${q.target.word}"!`);
+    return;
+  }
+
+  audio.stopSpeech();
+  speechRecognizer.start({
+    onStart: () => {
+      setSpeakMicVisual(true);
+      setSpeakFeedback(`Listening... Say "${q.target.word}"!`, 'listening');
+    },
+    onInterim: (text) => {
+      if (state.currentView !== 'speak' || q.solved) return;
+      setSpeakFeedback(`🎤 "${text}"...`, 'listening');
+      const liveCheck = matchEnglishSpeech(q.target.word, [text]);
+      if (liveCheck.matched) {
+        completeSpeakQuestion(q, q.attempts === 0);
+      }
+    },
+    onResult: (transcripts) => {
+      if (state.currentView !== 'speak' || q.solved) return;
+      const result = matchEnglishSpeech(q.target.word, transcripts);
+      if (result.matched) {
+        completeSpeakQuestion(q, q.attempts === 0);
+      } else {
+        q.attempts += 1;
+        audio.playWrong();
+        const heardHint = result.heard ? ` (${result.heard})` : '';
+        setSpeakFeedback(`Almost! Try saying "${q.target.word}" again!${heardHint}`, 'retry');
+        if (q.attempts >= 2) {
+          $('btn-speak-skip').classList.remove('is-hidden');
+        }
+        setTimeout(() => {
+          if (state.currentView === 'speak' && !q.solved) {
+            audio.speak(q.target.word);
+          }
+        }, 320);
+      }
+    },
+    onError: (code) => {
+      if (state.currentView !== 'speak' || q.solved) return;
+      setSpeakMicVisual(false);
+      if (code === 'not-allowed') {
+        setSpeakFeedback('請允許麥克風權限，或唸完後按 ⭐ 下一題', 'retry');
+        $('btn-speak-skip').classList.remove('is-hidden');
+      } else if (code === 'offline' || code === 'network') {
+        setSpeakFeedback('語音辨識需要網路，唸完後也可按 ⭐ 下一題', 'retry');
+        $('btn-speak-skip').classList.remove('is-hidden');
+      } else if (code === 'unsupported') {
+        setSpeakFeedback('此瀏覽器不支援語音辨識，唸完可按 ⭐ 下一題', 'retry');
+        $('btn-speak-skip').classList.remove('is-hidden');
+      } else {
+        q.attempts += 1;
+        setSpeakFeedback(`Didn't hear you clearly—tap 🎤 and say "${q.target.word}"!`, 'retry');
+        if (q.attempts >= 2) {
+          $('btn-speak-skip').classList.remove('is-hidden');
+        }
+      }
+    },
+    onEnd: () => {
+      setSpeakMicVisual(false);
+    }
+  });
 }
 
 /* ==================== STICKER WALL ==================== */
@@ -842,6 +1087,13 @@ function bindEvents() {
     openPicker('challenge');
   });
 
+  $('mode-btn-speak').addEventListener('click', () => {
+    if (isTapLocked()) return;
+    audio.unlock();
+    audio.playTap();
+    openPicker('speak');
+  });
+
   $('btn-open-stickers').addEventListener('click', () => {
     if (isTapLocked()) return;
     audio.unlock();
@@ -921,6 +1173,51 @@ function bindEvents() {
     $('modal-exit-quiz').classList.remove('is-hidden');
   });
 
+  // Speak Along interactions
+  $('btn-speak-home').addEventListener('click', () => {
+    speechRecognizer.stop();
+    setSpeakMicVisual(false);
+    audio.playTap();
+    $('modal-exit-quiz').classList.remove('is-hidden');
+  });
+
+  const replaySpeakDemo = () => {
+    const q = state.speakQuestions[state.speakIndex];
+    if (!q || q.solved) return;
+    speechRecognizer.stop();
+    setSpeakMicVisual(false);
+    const card = $('speak-card');
+    card.classList.remove('is-bouncing');
+    void card.offsetWidth;
+    card.classList.add('is-bouncing');
+    audio.speak(q.target.word);
+  };
+
+  $('speak-card').addEventListener('click', () => {
+    if (isTapLocked()) return;
+    audio.playTap();
+    replaySpeakDemo();
+  });
+
+  $('btn-speak-demo').addEventListener('click', () => {
+    if (isTapLocked()) return;
+    audio.playTap();
+    replaySpeakDemo();
+  });
+
+  $('btn-speak-mic').addEventListener('click', () => {
+    if (isTapLocked()) return;
+    audio.unlock();
+    toggleSpeakListening();
+  });
+
+  $('btn-speak-skip').addEventListener('click', () => {
+    if (isTapLocked()) return;
+    const q = state.speakQuestions[state.speakIndex];
+    if (!q || q.solved) return;
+    completeSpeakQuestion(q, false);
+  });
+
   $('btn-exit-cancel').addEventListener('click', () => {
     audio.playTap();
     $('modal-exit-quiz').classList.add('is-hidden');
@@ -946,7 +1243,11 @@ function bindEvents() {
   $('btn-play-again').addEventListener('click', () => {
     if (isTapLocked()) return;
     audio.playTap();
-    startQuiz(state.quizMode, state.quizCategoryId);
+    if (state.lastRoundType === 'speak') {
+      startSpeakRound(state.speakCategoryId);
+    } else {
+      startQuiz(state.quizMode, state.quizCategoryId);
+    }
   });
 
   $('btn-celebrate-stickers').addEventListener('click', () => {

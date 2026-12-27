@@ -10,9 +10,11 @@ import {
   pickOptions,
   getPromptSpeech,
   getCorrectSpeech,
+  getWrongChoiceSpeech,
   getMasteryStatus,
 } from '../games/tinytalk-pwa/js/game.js';
 import { sanitizeState, SCHEMA_VERSION } from '../games/tinytalk-pwa/js/storage.js';
+import { matchEnglishSpeech } from '../games/tinytalk-pwa/js/speech.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const tinyTalkDir = path.resolve(__dirname, '../games/tinytalk-pwa');
@@ -112,10 +114,17 @@ test('TinyTalk quiz engine builds valid rounds and enforces unique initial lette
   }
 
   const sample = db.items[0];
+  const other = db.items[1];
   assert.equal(getPromptSpeech(sample, 'listen'), `Where is the ${sample.word}?`);
   assert.equal(getPromptSpeech(sample, 'phonics'), `${sample.phonics} is for?`);
   assert.equal(getPromptSpeech(sample, 'sentence'), sample.sentence);
   assert.ok(getCorrectSpeech(sample, 'phonics').includes(sample.word));
+  assert.equal(getWrongChoiceSpeech(other, sample, 'listen', false), `That is ${other.word}! Try again!`);
+  assert.equal(getWrongChoiceSpeech(other, sample, 'phonics', false), `That is ${other.word}, ${other.phonics}! Try again!`);
+  assert.equal(
+    getWrongChoiceSpeech(other, sample, 'listen', true),
+    `That is ${other.word}! Try again! Where is the ${sample.word}?`,
+  );
   assert.equal(getMasteryStatus({ seen: 3, correct: 3, streak: 3 }).code, 'mastered');
 });
 
@@ -142,4 +151,17 @@ test('TinyTalk sanitizeState preserves legacy v1 localStorage progress seamlessl
   assert.deepEqual(sanitized.stats.unlockedStickers, ['fruit_apple', 'animal_dog', 'number_six']);
   assert.equal(sanitized.mastery.fruit_apple.streak, 4);
   assert.equal(sanitized.mastery.animal_dog.correct, 1);
+});
+
+test('TinyTalk matchEnglishSpeech supports exact, phrase, homophone, plural, fuzzy, and rejects wrong words', () => {
+  assert.equal(matchEnglishSpeech('Apple', ['apple']).matched, true);
+  assert.equal(matchEnglishSpeech('Apple', ['I see an apples']).matched, true);
+  assert.equal(matchEnglishSpeech('Two', ['2']).matched, true);
+  assert.equal(matchEnglishSpeech('Three', ['tree']).matched, true);
+  assert.equal(matchEnglishSpeech('Ice Cream', ['ice cream']).matched, true);
+  assert.equal(matchEnglishSpeech('Yo-yo', ['yo yo']).matched, true);
+  assert.equal(matchEnglishSpeech('Rabbit', ['wabbit']).matched, true);
+  assert.equal(matchEnglishSpeech('Elephant', ['elefant']).matched, true);
+  assert.equal(matchEnglishSpeech('Apple', ['banana', 'car']).matched, false);
+  assert.equal(matchEnglishSpeech('Cat', ['dog']).matched, false);
 });

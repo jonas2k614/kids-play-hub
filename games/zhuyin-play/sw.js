@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'zhuyin-play-v6';
+const CACHE_VERSION = 'zhuyin-play-v7';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const NETWORK_TIMEOUT_MS = 2000;
@@ -12,6 +12,7 @@ const CORE_PRECACHE_URLS = [
   './js/app.js',
   './js/audio.js',
   './js/game.js',
+  './js/speech.js',
   './js/storage.js',
   './js/engine/storage.js',
   './js/engine/synth.js',

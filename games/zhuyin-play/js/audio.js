@@ -250,4 +250,90 @@ export class ZhuyinAudioEngine {
   playEncourageRetry() {
     return this.playAudioFileOrTts('./assets/audio/encourage_retry.mp3', '再聽一次喔');
   }
+
+  /**
+   * Explains the mistakenly tapped symbol (MOE symbol + example word MP3),
+   * reminds the child to choose again, and replays the target symbol.
+   */
+  async playWrongSymbolExplanation(chosenSymbol, targetSymbol) {
+    if (!chosenSymbol) return false;
+    this.stopSpeech();
+    const token = this.playToken;
+    this.notifySpeaking(true);
+
+    try {
+      const symPlayed = await this.playAudioFile(`./assets/audio/${chosenSymbol.id}.mp3`, token);
+      if (token !== this.playToken) return false;
+
+      if (symPlayed) {
+        await new Promise((r) => setTimeout(r, 120));
+        if (token !== this.playToken) return false;
+        await this.playAudioFile(`./assets/audio/${chosenSymbol.id}_w1.mp3`, token);
+        if (token !== this.playToken) return false;
+      } else {
+        const w1 = chosenSymbol.words?.[0]?.word || '';
+        const text = w1
+          ? `這是${w1}的${chosenSymbol.tts_hint}`
+          : `這是${chosenSymbol.tts_hint}`;
+        await this.speakTts(text, token);
+        if (token !== this.playToken) return false;
+      }
+
+      await new Promise((r) => setTimeout(r, 180));
+      if (token !== this.playToken) return false;
+
+      const retryPlayed = await this.playAudioFile('./assets/audio/encourage_retry.mp3', token);
+      if (!retryPlayed && token === this.playToken) {
+        await this.speakTts('請再選一次喔', token);
+      }
+      if (token !== this.playToken) return false;
+
+      if (targetSymbol) {
+        await new Promise((r) => setTimeout(r, 220));
+        if (token !== this.playToken) return false;
+        const targetPlayed = await this.playAudioFile(`./assets/audio/${targetSymbol.id}.mp3`, token);
+        if (!targetPlayed && token === this.playToken) {
+          await this.speakTts(targetSymbol.tts_hint, token);
+        }
+      }
+      return true;
+    } finally {
+      if (token === this.playToken) this.notifySpeaking(false);
+    }
+  }
+
+  /**
+   * Explains the mistakenly tapped tone, reminds the child to choose again,
+   * and replays the target tone item.
+   */
+  async playWrongToneExplanation(chosenTone, family, targetItem) {
+    if (!chosenTone) return false;
+    this.stopSpeech();
+    const token = this.playToken;
+    this.notifySpeaking(true);
+
+    try {
+      const tipText = chosenTone.tip ? `，${chosenTone.tip}` : '';
+      const spoken = await this.speakTts(`那是${chosenTone.name}${tipText}，請再選一次喔！`, token);
+      if (token !== this.playToken) return false;
+
+      if (!spoken) {
+        await this.playAudioFile('./assets/audio/encourage_retry.mp3', token);
+        if (token !== this.playToken) return false;
+      }
+
+      if (family && targetItem) {
+        await new Promise((r) => setTimeout(r, 240));
+        if (token !== this.playToken) return false;
+        const targetPath = `./assets/audio/${family.id}_${targetItem.toneId}.mp3`;
+        const played = await this.playAudioFile(targetPath, token);
+        if (!played && token === this.playToken) {
+          await this.speakTts(`${targetItem.char}，${targetItem.phrase}`, token);
+        }
+      }
+      return true;
+    } finally {
+      if (token === this.playToken) this.notifySpeaking(false);
+    }
+  }
 }

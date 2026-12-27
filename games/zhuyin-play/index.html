@@ -82,6 +82,13 @@
               <small>跟著小星星滑出五個聲調</small>
             </span>
           </button>
+          <button class="mode-card mode-speak" data-mode="speak" type="button">
+            <span class="mode-icon" aria-hidden="true">🎤</span>
+            <span class="mode-text">
+              <strong>開口唸例詞</strong>
+              <small>聽示範大聲唸出生活詞彙</small>
+            </span>
+          </button>
         </div>
       </section>
 
@@ -153,6 +160,37 @@
           <button id="btn-tone-speak" class="speaker-btn" type="button" aria-label="再聽一次聲調">
             <span class="speaker-icon" aria-hidden="true">🔊</span>
             <span class="speaker-label">再聽一次</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Speak Practice View -->
+      <section id="view-speak" class="view view-speak" aria-label="開口唸例詞">
+        <div class="play-stage speak-stage">
+          <div id="speak-word-card" class="speak-word-card" role="button" tabindex="0" aria-label="點擊聽示範發音">
+            <div class="card-meta-row">
+              <span id="speak-symbol-badge" class="type-badge">注音 ㄅ</span>
+              <span id="speak-symbol-stars" class="card-stars" aria-label="已獲得星星">☆☆☆</span>
+            </div>
+            <div id="speak-word-emoji" class="speak-word-emoji" aria-hidden="true">🍪</div>
+            <div id="speak-word-text" class="speak-word-text">餅乾</div>
+            <div id="speak-word-zhuyin" class="speak-word-zhuyin">ㄅㄧㄥˇ ㄍㄢ</div>
+          </div>
+
+          <div id="speak-feedback-banner" class="prompt-banner speak-feedback-banner" role="status" aria-live="polite">
+            <span id="speak-feedback-text">按一下麥克風，大聲唸出「餅乾」！</span>
+          </div>
+        </div>
+
+        <div class="control-dock speak-dock">
+          <button id="btn-speak-demo" class="nav-circle-btn speak-demo-btn" type="button" aria-label="聽示範">🔊</button>
+          <button id="btn-speak-mic" class="mic-btn" type="button" aria-label="按我開口唸">
+            <span class="speaker-icon" aria-hidden="true">🎤</span>
+            <span id="speak-mic-label" class="speaker-label">按我唸</span>
+          </button>
+          <button id="btn-speak-pass" class="speak-pass-btn hidden" type="button" aria-label="我唸過了，下一題">
+            <span aria-hidden="true">⭐</span>
+            <span>我唸過了</span>
           </button>
         </div>
       </section>

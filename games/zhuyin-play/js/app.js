@@ -2,9 +2,15 @@ import { ProgressStore } from './storage.js';
 import { ZhuyinAudioEngine } from './audio.js';
 import { ParticleSystem } from './engine/particles.js';
 import {
+  ZhuyinSpeechRecognizer,
+  isSpeechRecognitionSupported,
+  matchZhuyinWordSpeech,
+} from './speech.js';
+import {
   getSymbolsForLevel,
   createListeningRound,
   createToneRideRound,
+  createSpeakRound,
   generateMathChallenge,
 } from './game.js';
 
@@ -35,6 +41,7 @@ class ZhuyinPlayApp {
       () => this.store.getState().settings,
       (isSpeaking) => this.setSpeakingVisual(isSpeaking),
     );
+    this.speech = new ZhuyinSpeechRecognizer();
     this.particles = new ParticleSystem(document.getElementById('celebration-canvas'));
 
     this.db = null;
@@ -59,6 +66,11 @@ class ZhuyinPlayApp {
     this.toneRound = [];
     this.toneIndex = 0;
     this.toneSolvedCurrent = false;
+
+    // Speak Practice state
+    this.speakRound = [];
+    this.speakIndex = 0;
+    this.speakSolvedCurrent = false;
 
     // Parental Gate state
     this.holdTimer = 0;
@@ -87,6 +99,7 @@ class ZhuyinPlayApp {
         explore: document.getElementById('view-explore'),
         quiz: document.getElementById('view-quiz'),
         tone: document.getElementById('view-tone'),
+        speak: document.getElementById('view-speak'),
       },
 
       // Explore
@@ -117,6 +130,20 @@ class ZhuyinPlayApp {
       toneTargetZhuyin: document.getElementById('tone-target-zhuyin'),
       toneTracks: document.getElementById('tone-tracks'),
       btnToneSpeak: document.getElementById('btn-tone-speak'),
+
+      // Speak Practice
+      speakWordCard: document.getElementById('speak-word-card'),
+      speakSymbolBadge: document.getElementById('speak-symbol-badge'),
+      speakSymbolStars: document.getElementById('speak-symbol-stars'),
+      speakWordEmoji: document.getElementById('speak-word-emoji'),
+      speakWordText: document.getElementById('speak-word-text'),
+      speakWordZhuyin: document.getElementById('speak-word-zhuyin'),
+      speakFeedbackBanner: document.getElementById('speak-feedback-banner'),
+      speakFeedbackText: document.getElementById('speak-feedback-text'),
+      btnSpeakDemo: document.getElementById('btn-speak-demo'),
+      btnSpeakMic: document.getElementById('btn-speak-mic'),
+      speakMicLabel: document.getElementById('speak-mic-label'),
+      btnSpeakPass: document.getElementById('btn-speak-pass'),
 
       // Complete Overlay
       completeOverlay: document.getElementById('round-complete-overlay'),
@@ -191,6 +218,7 @@ class ZhuyinPlayApp {
         if (mode === 'explore') this.startExplore();
         else if (mode === 'quiz') this.startListeningQuiz();
         else if (mode === 'tone') this.startToneRide();
+        else if (mode === 'speak') this.startSpeakPractice();
       });
     });
 
@@ -278,12 +306,47 @@ class ZhuyinPlayApp {
       this.audio.playToneItem(q.family, q.item);
     });
 
+    // Speak Practice interactions
+    const replaySpeakDemo = () => {
+      const q = this.speakRound[this.speakIndex];
+      if (!q || this.speakSolvedCurrent) return;
+      this.speech.stop();
+      this.setSpeakMicVisual(false);
+      this.audio.unlock();
+      this.audio.playExploreWord(q.symbol, q.word, q.wordIndex);
+    };
+
+    this.el.speakWordCard.addEventListener('click', () => {
+      this.audio.playTap();
+      replaySpeakDemo();
+    });
+
+    this.el.btnSpeakDemo.addEventListener('click', () => {
+      this.audio.playTap();
+      replaySpeakDemo();
+    });
+
+    this.el.btnSpeakMic.addEventListener('click', () => {
+      if (this.isCoolingDown) return;
+      this.audio.unlock();
+      this.toggleSpeakListening();
+    });
+
+    this.el.btnSpeakPass.addEventListener('click', () => {
+      if (this.isCoolingDown || this.speakSolvedCurrent) return;
+      const q = this.speakRound[this.speakIndex];
+      if (!q) return;
+      this.audio.unlock();
+      this.completeSpeakQuestion(q, true);
+    });
+
     // Round Complete Overlay
     this.el.btnPlayAgain.addEventListener('click', () => {
       this.el.completeOverlay.classList.add('hidden');
       this.audio.playTap();
       if (this.currentView === 'quiz') this.startListeningQuiz();
       else if (this.currentView === 'tone') this.startToneRide();
+      else if (this.currentView === 'speak') this.startSpeakPractice();
     });
 
     this.el.btnCompleteHome.addEventListener('click', () => {
@@ -330,6 +393,8 @@ class ZhuyinPlayApp {
     this.currentView = name;
     this.backConfirmArmed = false;
     this.audio.stopSpeech();
+    this.speech.stop();
+    this.setSpeakMicVisual(false);
     this.el.completeOverlay.classList.add('hidden');
 
     Object.entries(this.el.views).forEach(([key, section]) => {
@@ -337,7 +402,7 @@ class ZhuyinPlayApp {
     });
 
     const isHome = name === 'home';
-    const isRoundMode = name === 'quiz' || name === 'tone';
+    const isRoundMode = name === 'quiz' || name === 'tone' || name === 'speak';
     this.el.btnBack.classList.toggle('hidden', isHome);
     this.el.homeLevelPill.classList.toggle('hidden', !isHome);
     this.el.homeStarsPill.classList.toggle('hidden', isRoundMode);
@@ -544,17 +609,14 @@ class ZhuyinPlayApp {
         }
       }, 1050);
     } else {
-      // Zero-penalty gentle guidance
+      // Zero-penalty gentle guidance: explain the chosen bubble and remind to choose again
       btn.classList.add('is-wrong');
       btn.disabled = true;
       this.store.recordAttempt(question.target.id, false);
       this.audio.playGentleRetry();
-      this.el.quizPromptText.textContent = '沒關係，再聽一次喔！';
-      this.audio.playEncourageRetry().then(() => {
-        if (this.currentView === 'quiz' && !this.quizSolvedCurrent) {
-          setTimeout(() => this.audio.playSymbol(question.target), 260);
-        }
-      });
+      const firstWord = chosen.words?.[0]?.word ? `（${chosen.words[0].word}）` : '';
+      this.el.quizPromptText.textContent = `這是「${chosen.symbol}」${firstWord}，請再選一次喔！`;
+      this.audio.playWrongSymbolExplanation(chosen, question.target);
     }
   }
 
@@ -657,13 +719,177 @@ class ZhuyinPlayApp {
       btn.disabled = true;
       this.store.recordAttempt(tone.id, false);
       this.audio.playGentleRetry();
-      this.el.toneTargetWord.textContent = '再聽一次聲調喔！';
-      this.audio.playEncourageRetry().then(() => {
-        if (this.currentView === 'tone' && !this.toneSolvedCurrent) {
-          setTimeout(() => this.audio.playToneItem(question.family, question.item), 260);
-        }
-      });
+      const mark = tone.mark ? ` ${tone.mark}` : '';
+      this.el.toneTargetWord.textContent = `那是「${tone.name}${mark}」（${tone.tip}），請再選一次喔！`;
+      this.audio.playWrongToneExplanation(tone, question.family, question.item);
     }
+  }
+
+  /* ================= 4. SPEAK PRACTICE MODE ================= */
+  startSpeakPractice() {
+    const state = this.store.getState();
+    this.speakRound = createSpeakRound(this.db.symbols, state.activeLevel, 5, Math.random, state.progress);
+    this.speakIndex = 0;
+    this.switchView('speak');
+    this.renderSpeakQuestion();
+  }
+
+  setSpeakFeedback(text, variant = '') {
+    if (!this.el.speakFeedbackText || !this.el.speakFeedbackBanner) return;
+    this.el.speakFeedbackText.textContent = text;
+    this.el.speakFeedbackBanner.classList.remove('is-listening', 'is-success', 'is-retry');
+    if (variant) {
+      this.el.speakFeedbackBanner.classList.add(`is-${variant}`);
+    }
+  }
+
+  setSpeakMicVisual(listening) {
+    if (!this.el.btnSpeakMic || !this.el.speakMicLabel) return;
+    this.el.btnSpeakMic.classList.toggle('is-listening', listening);
+    this.el.speakMicLabel.textContent = listening ? '仔細聽中...' : '按我唸';
+  }
+
+  renderSpeakQuestion() {
+    const q = this.speakRound[this.speakIndex];
+    if (!q) return;
+
+    this.speech.stop();
+    this.speakSolvedCurrent = false;
+    this.setSpeakMicVisual(false);
+    this.renderRoundProgress(this.speakRound.length, this.speakIndex);
+
+    const prog = this.store.getSymbolProgress(q.symbol.id);
+    this.el.speakWordCard.classList.remove('is-correct');
+    this.el.speakSymbolBadge.textContent = `注音 ${q.symbol.symbol}`;
+    this.el.speakSymbolStars.textContent = '★'.repeat(prog.stars) + '☆'.repeat(3 - prog.stars);
+    this.el.speakWordEmoji.textContent = q.word.emoji;
+    this.el.speakWordText.textContent = q.word.word;
+    this.el.speakWordZhuyin.textContent = q.word.zhuyin;
+
+    const supported = isSpeechRecognitionSupported();
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+
+    if (!supported) {
+      this.setSpeakFeedback(`此瀏覽器不支援語音辨識，唸完「${q.word.word}」可按 ⭐ 過關`, 'retry');
+      this.el.btnSpeakPass.classList.remove('hidden');
+    } else if (offline) {
+      this.setSpeakFeedback(`目前為離線模式，唸完「${q.word.word}」可按 ⭐ 過關`, 'retry');
+      this.el.btnSpeakPass.classList.remove('hidden');
+    } else {
+      this.setSpeakFeedback(`按麥克風，大聲唸出「${q.word.word}」！`);
+      this.el.btnSpeakPass.classList.add('hidden');
+    }
+
+    setTimeout(() => {
+      if (this.currentView === 'speak' && this.speakRound[this.speakIndex] === q) {
+        this.audio.playExploreWord(q.symbol, q.word, q.wordIndex);
+      }
+    }, 240);
+  }
+
+  completeSpeakQuestion(q, passedByGentleSkip = false) {
+    if (!q || this.speakSolvedCurrent) return;
+    this.speakSolvedCurrent = true;
+    this.speech.stop();
+    this.setSpeakMicVisual(false);
+
+    this.el.speakWordCard.classList.add('is-correct');
+    this.audio.playCorrect();
+
+    const rect = this.el.speakWordCard.getBoundingClientRect();
+    this.particles.emitCelebration(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
+
+    const { earnedNewStar } = this.store.recordAttempt(q.symbol.id, true);
+    this.renderRoundProgress(this.speakRound.length, this.speakIndex + 1);
+
+    if (passedByGentleSkip) {
+      this.setSpeakFeedback(`很勇敢開口唸「${q.word.word}」！給你一顆星 ⭐`, 'success');
+    } else if (earnedNewStar) {
+      this.setSpeakFeedback(`唸得超標準！${q.symbol.symbol} 獲得一顆新星星 ⭐`, 'success');
+    } else {
+      this.setSpeakFeedback(`答對了！「${q.word.word}」唸得太棒了 ⭐`, 'success');
+    }
+
+    setTimeout(() => {
+      if (this.currentView !== 'speak') return;
+      this.speakIndex += 1;
+      if (this.speakIndex >= this.speakRound.length) {
+        this.showRoundComplete('太厲害了！你大聲唸完 5 個注音例詞！');
+      } else {
+        this.renderSpeakQuestion();
+      }
+    }, 1250);
+  }
+
+  toggleSpeakListening() {
+    const q = this.speakRound[this.speakIndex];
+    if (!q || this.speakSolvedCurrent) return;
+
+    if (this.speech.isListening()) {
+      this.speech.stop();
+      this.setSpeakMicVisual(false);
+      this.setSpeakFeedback(`按麥克風，大聲唸出「${q.word.word}」！`);
+      return;
+    }
+
+    this.audio.stopSpeech();
+    this.speech.start({
+      onStart: () => {
+        this.setSpeakMicVisual(true);
+        this.setSpeakFeedback(`正在聽喔～請唸「${q.word.word}」！`, 'listening');
+      },
+      onInterim: (text) => {
+        if (this.currentView !== 'speak' || this.speakSolvedCurrent) return;
+        this.setSpeakFeedback(`🎤 聽到：「${text}」...`, 'listening');
+        const liveCheck = matchZhuyinWordSpeech(q.word, q.symbol, [text]);
+        if (liveCheck.matched) {
+          this.completeSpeakQuestion(q, false);
+        }
+      },
+      onResult: (transcripts) => {
+        if (this.currentView !== 'speak' || this.speakSolvedCurrent) return;
+        const res = matchZhuyinWordSpeech(q.word, q.symbol, transcripts);
+        if (res.matched) {
+          this.completeSpeakQuestion(q, false);
+        } else {
+          q.attempts += 1;
+          this.audio.playGentleRetry();
+          const heardHint = res.heard ? `（聽到：${res.heard}）` : '';
+          this.setSpeakFeedback(`差一點點，再聽一次唸「${q.word.word}」喔！${heardHint}`, 'retry');
+          if (q.attempts >= 2) {
+            this.el.btnSpeakPass.classList.remove('hidden');
+          }
+          setTimeout(() => {
+            if (this.currentView === 'speak' && !this.speakSolvedCurrent) {
+              this.audio.playExploreWord(q.symbol, q.word, q.wordIndex);
+            }
+          }, 320);
+        }
+      },
+      onError: (code) => {
+        if (this.currentView !== 'speak' || this.speakSolvedCurrent) return;
+        this.setSpeakMicVisual(false);
+        if (code === 'not-allowed') {
+          this.setSpeakFeedback('請允許麥克風權限，或唸完後按 ⭐ 過關', 'retry');
+          this.el.btnSpeakPass.classList.remove('hidden');
+        } else if (code === 'offline' || code === 'network') {
+          this.setSpeakFeedback('語音辨識需要網路，唸完也可按 ⭐ 過關', 'retry');
+          this.el.btnSpeakPass.classList.remove('hidden');
+        } else if (code === 'unsupported') {
+          this.setSpeakFeedback('此瀏覽器不支援語音辨識，唸完可按 ⭐ 過關', 'retry');
+          this.el.btnSpeakPass.classList.remove('hidden');
+        } else {
+          q.attempts += 1;
+          this.setSpeakFeedback(`剛剛沒聽清楚，再按 🎤 唸「${q.word.word}」喔！`, 'retry');
+          if (q.attempts >= 2) {
+            this.el.btnSpeakPass.classList.remove('hidden');
+          }
+        }
+      },
+      onEnd: () => {
+        this.setSpeakMicVisual(false);
+      },
+    });
   }
 
   showRoundComplete(summaryText) {

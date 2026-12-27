@@ -118,13 +118,22 @@
           </div>
           <span class="mode-arrow" aria-hidden="true">➜</span>
         </button>
+
+        <button id="mode-btn-speak" type="button" class="mode-card mode-speak" data-mode="speak">
+          <div class="mode-icon-wrap" aria-hidden="true">🎤</div>
+          <div class="mode-text">
+            <span class="mode-title">Say It!</span>
+            <span class="mode-sub">Speak the Word</span>
+          </div>
+          <span class="mode-arrow" aria-hidden="true">➜</span>
+        </button>
       </main>
 
       <footer class="home-footer">
         <button id="btn-open-stickers" type="button" class="sticker-banner-btn">
           <span class="sticker-banner-icon" aria-hidden="true">🏆</span>
           <span class="sticker-banner-label">Stickers</span>
-          <span id="home-sticker-progress" class="sticker-banner-count">0 / 60</span>
+          <span id="home-sticker-progress" class="sticker-banner-count">0 / 120</span>
         </button>
       </footer>
     </section>
@@ -222,6 +231,8 @@
           <span class="phonics-prompt-dots" aria-hidden="true">is for...</span>
         </div>
 
+        <div id="quiz-feedback" class="quiz-feedback-pill is-hidden" role="status" aria-live="polite"></div>
+
         <div id="quiz-grid" class="quiz-grid" data-count="2"></div>
       </main>
 
@@ -229,6 +240,45 @@
       <footer class="zone-bottom quiz-bottom">
         <button id="btn-quiz-speak" type="button" class="speaker-main-btn" aria-label="Listen again">
           <span aria-hidden="true">🔊</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW: SPEAK ALONG (3-ZONE PORTRAIT) ==================== -->
+    <section id="view-speak" class="view view-game view-speak" aria-label="Say It voice game">
+      <!-- Zone 1: Top Safe Zone -->
+      <header class="zone-top">
+        <button id="btn-speak-home" type="button" class="icon-btn home-nav-btn" aria-label="Exit voice game">
+          <span aria-hidden="true">🏠</span>
+        </button>
+        <div id="speak-stars" class="quiz-progress-stars" aria-label="Round progress"></div>
+        <div class="mode-badge-pill" aria-hidden="true">🎤</div>
+      </header>
+
+      <!-- Zone 2: Center Visual Zone -->
+      <main class="zone-center speak-center">
+        <button id="speak-card" type="button" class="explore-card speak-card" aria-label="Tap to hear word">
+          <div id="speak-art" class="explore-art"></div>
+          <div id="speak-word" class="explore-word"></div>
+        </button>
+
+        <div id="speak-feedback" class="speak-feedback-pill" role="status" aria-live="polite">
+          Tap the mic and say it!
+        </div>
+      </main>
+
+      <!-- Zone 3: Bottom Controls -->
+      <footer class="zone-bottom speak-bottom">
+        <button id="btn-speak-demo" type="button" class="circle-nav-btn speak-demo-btn" aria-label="Hear pronunciation">
+          <span aria-hidden="true">🔊</span>
+        </button>
+        <button id="btn-speak-mic" type="button" class="mic-main-btn" aria-label="Tap to speak">
+          <span class="mic-icon" aria-hidden="true">🎤</span>
+          <span id="speak-mic-label" class="mic-label">Speak</span>
+        </button>
+        <button id="btn-speak-skip" type="button" class="speak-pass-btn is-hidden" aria-label="I said it, next word">
+          <span aria-hidden="true">⭐</span>
+          <span>Next</span>
         </button>
       </footer>
     </section>

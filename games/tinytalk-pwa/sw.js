@@ -5,7 +5,7 @@
  * - App shell, JS/CSS, vocab JSON, manifest: Network-First with 2000ms AbortController timeout
  */
 
-const CACHE_NAME = 'tinytalk-v4';
+const CACHE_NAME = 'tinytalk-v5';
 const NETWORK_TIMEOUT_MS = 2000;
 
 const PRECACHE_ASSETS = [
@@ -16,6 +16,7 @@ const PRECACHE_ASSETS = [
   './js/app.js',
   './js/audio.js',
   './js/game.js',
+  './js/speech.js',
   './js/storage.js',
   './data/vocab_db.json',
   './assets/icons/icon-192.png',
